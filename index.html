@@ -2314,6 +2314,47 @@
     @media(max-width:760px){.mason-home{padding-top:105px;min-height:92svh}.home-name{font-size:clamp(3.8rem,17vw,5.6rem)}.home-role{font-size:.6rem;letter-spacing:.24em}.desk-scene{height:360px;width:112%}.laptop-wrap{width:65%;height:53%;top:22%}.desk-cup{right:8%;bottom:16%}.desk-orb{left:8%;bottom:18%}.project-screen-shell{min-height:65vh;padding:20px}.project-screen-controls{font-size:.6rem}.project-step{padding:9px 11px;font-size:.7rem}}
     @media(prefers-reduced-motion:reduce){.desk-halo,.laptop-wrap,.desk-spark{animation:none!important}.projects-drawer,.project-screen-shell,.project-feature{animation:none!important}body.projects-open .laptop-wrap{transition:none}}
 
+
+    /* Click-to-open portfolio sections: keep the site to two main screens. */
+    html,body{min-height:100%;scroll-behavior:auto}
+    body{overflow-x:hidden}
+    body:not(.intro-screen){overflow:hidden}
+    .navbar.mason-nav{opacity:0;visibility:hidden;pointer-events:none}
+    body:not(.intro-screen) .navbar.mason-nav{opacity:1;visibility:visible;pointer-events:auto}
+    .mason-home{height:100svh;min-height:100svh;padding:118px 5% 42px;overflow:hidden;justify-content:center;gap:clamp(28px,5vh,54px)}
+    .home-nameplate{margin:0}
+    .home-section-grid{width:min(100%,1050px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+    .home-section-card{min-height:190px;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;gap:10px;padding:22px 18px;border:1px solid rgba(183,199,245,.18);border-radius:20px;background:linear-gradient(150deg,rgba(28,35,59,.72),rgba(12,14,26,.78));color:#f4f1ff;cursor:pointer;overflow:hidden;transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease,background .32s ease;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .home-section-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 5%,rgba(151,181,255,.16),transparent 48%),radial-gradient(circle at 5% 100%,rgba(224,139,199,.12),transparent 55%);opacity:.8;pointer-events:none}
+    .home-section-card:hover,.home-section-card:focus-visible{transform:translateY(-7px);border-color:rgba(180,198,255,.52);box-shadow:0 18px 40px rgba(0,0,0,.28),0 0 28px rgba(128,163,246,.13);outline:none}
+    .home-card-index,.home-card-title,.home-card-note,.home-card-arrow{position:relative;z-index:1}
+    .home-card-index{font-size:.65rem;letter-spacing:.18em;color:#e8a4d1}
+    .home-card-title{font:600 clamp(1.1rem,1.8vw,1.45rem) var(--font-heading)}
+    .home-card-note{font-size:.72rem;color:#aaaabd;line-height:1.4}
+    .home-card-arrow{position:absolute;right:17px;top:16px;color:#b9d0ff;font-size:1.05rem;transition:transform .3s ease}
+    .home-section-card:hover .home-card-arrow{transform:translate(3px,-3px)}
+    .home-section-card-connect{background:linear-gradient(145deg,rgba(57,48,75,.72),rgba(13,15,28,.82))}
+    .mason-nav .nav-links{gap:2px}
+    .mason-nav .nav-link{padding:10px 13px;font-size:.82rem}
+    .portfolio-section-source{display:none!important}
+    .portfolio-viewer[hidden]{display:none!important}
+    .portfolio-viewer{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:100px 3% 28px;background:rgba(3,5,13,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:viewer-fade .25s ease}
+    .portfolio-viewer-panel{width:min(1120px,100%);height:min(78vh,850px);overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(190,205,245,.2);border-radius:25px;background:linear-gradient(145deg,rgba(13,16,30,.98),rgba(7,9,18,.98));box-shadow:0 30px 100px rgba(0,0,0,.6),0 0 55px rgba(107,146,231,.12)}
+    .portfolio-viewer-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(190,205,245,.12);color:#a9c6ff;font-size:.68rem;letter-spacing:.2em}
+    .portfolio-viewer-close{width:36px;height:36px;border:1px solid rgba(210,220,255,.18);border-radius:50%;background:rgba(255,255,255,.05);color:#f4efff;font-size:1.35rem;cursor:pointer}
+    .portfolio-viewer-close:hover{background:rgba(230,157,211,.15);border-color:rgba(230,157,211,.5)}
+    .portfolio-viewer-content{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 22px 22px;scrollbar-color:rgba(157,183,245,.4) transparent}
+    .portfolio-viewer-content>section{padding-top:42px!important;padding-bottom:55px!important;max-width:100%!important;min-height:auto!important}
+    .portfolio-viewer-content .about-left{position:relative;top:auto}
+    .portfolio-viewer-content .reveal-up{opacity:1;transform:none}
+    .portfolio-viewer-content .about-section{padding-left:3%;padding-right:3%}
+    .portfolio-viewer-content .skills-section,.portfolio-viewer-content .certifications-section,.portfolio-viewer-content .contact-section{padding-left:3%;padding-right:3%}
+    .portfolio-viewer-content .site-footer{display:none}
+    .projects-drawer{z-index:1210;top:100px;max-height:calc(100svh - 125px)}
+    @keyframes viewer-fade{from{opacity:0}to{opacity:1}}
+    @media(max-width:900px){.home-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-section-card{min-height:155px}.mason-nav .nav-links{gap:0}.mason-nav .nav-link{padding:9px 9px;font-size:.75rem}}
+    @media(max-width:640px){.navbar.mason-nav{top:10px;left:3%;width:94%;height:auto;min-height:58px;padding:8px 12px}.mason-nav .nav-brand{font-size:1.05rem}.mason-nav .nav-links{position:static;transform:none;display:flex;flex-wrap:wrap;justify-content:center;max-width:78%}.mason-nav .nav-link{padding:7px 8px;font-size:.68rem}.nav-resume{display:none}.mason-home{padding:100px 5% 30px;gap:35px}.home-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-section-card{min-height:135px;padding:17px 14px}.home-section-card-connect{grid-column:1/-1;min-height:105px}.home-card-title{font-size:1.15rem}.portfolio-viewer{padding:82px 3% 14px}.portfolio-viewer-panel{height:calc(100svh - 96px);border-radius:18px}.portfolio-viewer-content{padding:0 12px 14px}.portfolio-viewer-content>section{padding-top:25px!important}}
+    @media(prefers-reduced-motion:reduce){.home-section-card,.portfolio-viewer{animation:none;transition:none}}
   </style>
 </head>
 <body class="intro-screen">
@@ -2422,14 +2463,14 @@
   <!-- Navigation -->
   <nav class="navbar mason-nav" aria-label="Main navigation">
     <a href="#home" class="nav-brand">RIYA<span>.</span></a>
-    <div class="nav-links">
-      <button class="nav-link nav-project-toggle" id="projects-toggle" type="button" aria-expanded="false" aria-controls="projects-drawer">Projects <span class="nav-chevron">⌄</span></button>
-      <a href="#about" class="nav-link">About</a>
+    <div class="nav-links" aria-label="Portfolio sections">
+      <button class="nav-link section-trigger" type="button" data-view="about">About</button>
+      <button class="nav-link nav-project-toggle" id="projects-toggle" type="button" aria-expanded="false" aria-controls="projects-drawer">Projects</button>
+      <button class="nav-link section-trigger" type="button" data-view="skills">Tech</button>
+      <button class="nav-link section-trigger" type="button" data-view="certifications">Certificates</button>
+      <button class="nav-link section-trigger" type="button" data-view="contact">Connect</button>
     </div>
-    <div class="nav-actions">
-      <a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">RESUME</a>
-      <a class="nav-mail" href="mailto:riya.singh240206@gmail.com" aria-label="Email Riya">✉</a>
-    </div>
+    <div class="nav-actions"><a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">RESUME</a></div>
   </nav>
 
   <section class="projects-drawer" id="projects-drawer" aria-label="Selected projects" hidden>
@@ -2476,20 +2517,18 @@
   </section>
 
   <!-- 01: HOME / 3D WORKSPACE -->
-  <section id="home" class="mason-home">
+  <section id="home" class="mason-home" aria-label="Riya's portfolio home">
     <div class="home-nameplate"><span class="home-name">Riya</span><span class="home-role">AI &amp; DATA ANALYST</span></div>
-    <div class="desk-scene" id="desk-scene" aria-label="A 3D workspace with a laptop and coffee cup">
-      <div class="desk-halo"></div><div class="desk-back-panel"></div><div class="desk-side-panel"></div><div class="desk-platform"></div>
-      <div class="laptop-wrap" id="laptop-wrap"><div class="laptop-screen"><div class="laptop-screen-glass">
-        <span class="screen-kicker">PORTFOLIO / 2026</span><strong>Ideas into<br/><em>insights.</em></strong><span class="screen-caption">DATA · ANALYTICS · APPLIED AI</span><i class="screen-orbit"></i><i class="screen-orbit screen-orbit-two"></i>
-      </div></div><div class="laptop-base"><span></span></div></div>
-      <div class="desk-object desk-cup"><span></span></div><div class="desk-object desk-orb"><i></i></div>
-      <i class="desk-spark spark-a"></i><i class="desk-spark spark-b"></i><i class="desk-spark spark-c"></i>
+    <div class="home-section-grid" aria-label="Choose a portfolio section">
+      <button class="home-section-card" type="button" data-view="about"><span class="home-card-index">01</span><span class="home-card-title">About</span><span class="home-card-note">A little about me</span><span class="home-card-arrow">↗</span></button>
+      <button class="home-section-card" type="button" data-view="projects"><span class="home-card-index">02</span><span class="home-card-title">Projects</span><span class="home-card-note">Things I've built</span><span class="home-card-arrow">↗</span></button>
+      <button class="home-section-card" type="button" data-view="skills"><span class="home-card-index">03</span><span class="home-card-title">Tech</span><span class="home-card-note">Tools I work with</span><span class="home-card-arrow">↗</span></button>
+      <button class="home-section-card" type="button" data-view="certifications"><span class="home-card-index">04</span><span class="home-card-title">Certificates</span><span class="home-card-note">Learning milestones</span><span class="home-card-arrow">↗</span></button>
+      <button class="home-section-card home-section-card-connect" type="button" data-view="contact"><span class="home-card-index">05</span><span class="home-card-title">Connect</span><span class="home-card-note">Let's get in touch</span><span class="home-card-arrow">↗</span></button>
     </div>
-    <p class="home-caption">A little space for the things I learn, build, and explore.</p>
-    <a class="home-scroll" href="#skills">SCROLL TO EXPLORE <span>↓</span></a>
   </section>
 
+  <div class="portfolio-section-source" id="portfolio-section-source" hidden>
   <!-- 02: ABOUT SECTION -->
   <section id="about" class="about-section mason-about">
     <div class="about-card">
@@ -2507,7 +2546,7 @@
       <div class="about-photo-wrap">
         <div class="about-photo-orbit"></div>
         <div class="about-photo-frame"><img src="profile.jpeg" alt="Riya's portrait" class="about-photo" /></div>
-        <span class="photo-caption">A WORK IN PROGRESS, ALWAYS.</span>
+        
       </div>
     </div>
   </section>
@@ -2689,6 +2728,15 @@
     </div>
   </footer>
 
+  </div>
+
+  <div class="portfolio-viewer" id="portfolio-viewer" hidden role="dialog" aria-modal="true" aria-label="Portfolio section">
+    <div class="portfolio-viewer-panel">
+      <div class="portfolio-viewer-top"><span id="portfolio-viewer-label">RIYA / ABOUT</span><button type="button" class="portfolio-viewer-close" id="portfolio-viewer-close" aria-label="Close section">×</button></div>
+      <div class="portfolio-viewer-content" id="portfolio-viewer-content"></div>
+    </div>
+  </div>
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const intro = document.getElementById("butterfly-intro");
@@ -2741,15 +2789,46 @@
         if(!toggle||!drawer)return;
         drawer.hidden=!open;document.body.classList.toggle("projects-open",open);
         toggle.setAttribute("aria-expanded",String(open));
-        if(open){activeProject=0;renderProject();}
+        if(open){closeSectionView();activeProject=0;renderProject();}
       };
       toggle?.addEventListener("click",()=>setDrawer(drawer.hidden));
       close?.addEventListener("click",()=>setDrawer(false));
       prev?.addEventListener("click",()=>{activeProject=(activeProject-1+sourceProjects.length)%sourceProjects.length;renderProject();});
       next?.addEventListener("click",()=>{activeProject=(activeProject+1)%sourceProjects.length;renderProject();});
+
+      const source=document.getElementById("portfolio-section-source");
+      const viewer=document.getElementById("portfolio-viewer");
+      const viewerContent=document.getElementById("portfolio-viewer-content");
+      const viewerLabel=document.getElementById("portfolio-viewer-label");
+      const viewerClose=document.getElementById("portfolio-viewer-close");
+      let activeSection=null;
+      const sectionNames={about:"ABOUT",skills:"TECH STACK",certifications:"CERTIFICATIONS",contact:"LET'S CONNECT"};
+      const closeSectionView=()=>{
+        if(!viewer||!source)return;
+        if(activeSection)source.appendChild(activeSection);
+        activeSection=null;viewer.hidden=true;document.body.classList.remove("section-view-open");
+      };
+      const openSectionView=(key)=>{
+        if(key==="projects"){setDrawer(true);return;}
+        const section=document.getElementById(key);
+        if(!section||!viewerContent||!source)return;
+        setDrawer(false);
+        if(activeSection)source.appendChild(activeSection);
+        activeSection=section;viewerContent.replaceChildren(section);
+        viewerLabel.textContent="RIYA / "+(sectionNames[key]||key.toUpperCase());
+        viewer.hidden=false;document.body.classList.add("section-view-open");
+        viewerContent.scrollTop=0;
+        section.querySelectorAll(".reveal-up").forEach(el=>el.classList.add("visible"));
+      };
+      document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>openSectionView(button.dataset.view)));
+      viewerClose?.addEventListener("click",closeSectionView);
+      viewer?.addEventListener("click",event=>{if(event.target===viewer)closeSectionView();});
       document.addEventListener("keydown",event=>{
+        if(event.key==="Escape"){
+          if(viewer&&!viewer.hidden)closeSectionView();
+          if(drawer&&!drawer.hidden)setDrawer(false);
+        }
         if(drawer&&!drawer.hidden){
-          if(event.key==="Escape")setDrawer(false);
           if(event.key==="ArrowRight"){activeProject=(activeProject+1)%sourceProjects.length;renderProject();}
           if(event.key==="ArrowLeft"){activeProject=(activeProject-1+sourceProjects.length)%sourceProjects.length;renderProject();}
         }
