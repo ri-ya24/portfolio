@@ -2282,7 +2282,39 @@
     @media(max-width:420px){.mason-nav .nav-brand{font-size:1.05rem}.mason-nav .nav-link{padding:8px 7px;font-size:.75rem}.home-role{font-size:.55rem;letter-spacing:.18em}.desk-scene{height:340px}.laptop-wrap{width:76%;height:49%}.desk-platform{width:100%}.desk-cup{right:4%}.desk-orb{left:4%}}
     @media(prefers-reduced-motion:reduce){.mason-home::before,.desk-halo,.laptop-wrap,.desk-spark,.about-photo-orbit,body:not(.intro-screen)::before{animation:none!important}.projects-drawer{animation:none}}
 
-    </style>
+    
+    /* 3D workspace homepage and laptop-screen project experience */
+    .mason-home-simple{display:none!important}
+    .mason-home{min-height:calc(100svh - 8px);padding:118px 5% 48px;gap:0}
+    .home-nameplate{margin:0 0 4px}.home-name{font-size:clamp(4rem,8vw,7rem);letter-spacing:-.065em}
+    .home-role{margin-top:16px;color:#d4d9f1;letter-spacing:.34em;font-size:.72rem}
+    .desk-scene{width:min(100%,1080px);height:clamp(360px,48vw,535px);margin-top:4px}
+    .desk-back-panel{background:linear-gradient(145deg,rgba(28,35,59,.5),rgba(12,14,26,.22));border-color:rgba(190,205,255,.17)}
+    .desk-platform{background:radial-gradient(ellipse at 50% 15%,rgba(92,116,173,.38),rgba(12,14,25,.96) 70%)}
+    .projects-drawer{position:fixed;inset:0;z-index:1200;width:100%;height:100%;max-height:none;overflow:auto;padding:clamp(18px,5vw,64px);display:grid;place-items:center;border:0;border-radius:0;background:rgba(4,5,12,.84);backdrop-filter:blur(22px);animation:none}
+    .projects-drawer[hidden]{display:none}
+    .project-screen-shell{width:min(900px,94vw);min-height:min(560px,78vh);padding:clamp(20px,4vw,42px);border:1px solid rgba(169,194,255,.28);border-radius:26px;background:radial-gradient(ellipse at 12% 0%,rgba(74,125,220,.19),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(211,111,180,.14),transparent 42%),linear-gradient(145deg,#151a2c,#090b15 72%);box-shadow:0 35px 110px rgba(0,0,0,.65),0 0 70px rgba(94,139,235,.16);display:flex;flex-direction:column;justify-content:space-between;animation:screen-arrive .55s cubic-bezier(.2,.8,.2,1) both}
+    .project-screen-top{display:flex;align-items:center;justify-content:space-between;color:#a9c6ff;font-size:.66rem;letter-spacing:.22em}
+    .project-carousel{display:grid;place-items:center;flex:1;padding:28px 0}
+    .project-feature{width:100%;max-width:680px;text-align:left;animation:project-change .35s ease both}
+    .project-feature-no{font-size:.68rem;letter-spacing:.2em;color:#e8a4d1}
+    .project-feature-type{display:block;margin:20px 0 10px;font-size:.66rem;letter-spacing:.2em;color:#a9c6ff}
+    .project-feature h2{font:600 clamp(2rem,5vw,3.8rem)/1.08 'Cormorant Garamond',Georgia,serif;color:#f7f5ff;margin:0 0 18px}
+    .project-feature p{max-width:590px;color:#b9b8c8;font-size:clamp(.9rem,1.4vw,1.05rem);line-height:1.8}
+    .project-repo{display:inline-flex;margin-top:28px;padding:12px 19px;border:1px solid rgba(169,194,255,.36);border-radius:999px;color:#f6f2ff;text-decoration:none;font-size:.78rem;transition:all .25s ease}
+    .project-repo:hover{border-color:#e8a4d1;box-shadow:0 0 26px rgba(224,135,194,.18);transform:translateY(-2px)}
+    .project-screen-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#a9a8bc;font-size:.7rem;letter-spacing:.12em}
+    .project-step{padding:10px 15px;border:1px solid rgba(190,205,255,.2);border-radius:999px;background:rgba(255,255,255,.045);color:#f4f1ff;cursor:pointer;font:500 .78rem var(--font-body)}
+    .project-step:disabled{opacity:.35;cursor:not-allowed}
+    body.projects-open{overflow:hidden}
+    body.projects-open .laptop-wrap{animation:none;transform:translateX(-50%) scale(2.45);transform-origin:50% 45%;opacity:0;transition:transform .62s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+    body.projects-open .desk-scene{filter:blur(2px);transition:filter .5s ease}
+    @keyframes screen-arrive{from{opacity:0;transform:scale(.72) translateY(35px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    @keyframes project-change{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+    @media(max-width:760px){.mason-home{padding-top:105px;min-height:92svh}.home-name{font-size:clamp(3.8rem,17vw,5.6rem)}.home-role{font-size:.6rem;letter-spacing:.24em}.desk-scene{height:360px;width:112%}.laptop-wrap{width:65%;height:53%;top:22%}.desk-cup{right:8%;bottom:16%}.desk-orb{left:8%;bottom:18%}.project-screen-shell{min-height:65vh;padding:20px}.project-screen-controls{font-size:.6rem}.project-step{padding:9px 11px;font-size:.7rem}}
+    @media(prefers-reduced-motion:reduce){.desk-halo,.laptop-wrap,.desk-spark{animation:none!important}.projects-drawer,.project-screen-shell,.project-feature{animation:none!important}body.projects-open .laptop-wrap{transition:none}}
+
+  </style>
 </head>
 <body class="intro-screen">
 
@@ -2401,11 +2433,12 @@
   </nav>
 
   <section class="projects-drawer" id="projects-drawer" aria-label="Selected projects" hidden>
-    <div class="drawer-heading">
-      <span class="drawer-kicker">A FEW THINGS I'VE BEEN BUILDING</span>
-      <button type="button" class="drawer-close" id="projects-close" aria-label="Close projects">×</button>
+    <div class="project-screen-shell">
+      <div class="project-screen-top"><span>RIYA / SELECTED WORK</span><button type="button" class="drawer-close" id="projects-close" aria-label="Close projects">×</button></div>
+      <div class="project-carousel" id="project-carousel" aria-live="polite"></div>
+      <div class="project-screen-controls"><button type="button" id="project-prev" class="project-step">← Previous</button><span id="project-counter">01 / 07</span><button type="button" id="project-next" class="project-step">Next →</button></div>
     </div>
-    <div class="drawer-project-list" id="drawer-project-list"><article class="drawer-project">
+    <div class="drawer-project-list" id="drawer-project-list" hidden><article class="drawer-project">
   <span class="drawer-project-no">01</span>
   <div class="drawer-project-copy"><span class="drawer-project-type">DATA & ANALYTICS</span><h3>Seasonal Agriculture Performance Analysis</h3><p>Analysing agricultural performance across seasons, crops, and key production indicators to uncover patterns and support data-driven insights.</p></div>
   <a class="drawer-view" href="https://github.com/ri-ya24/seasonal-agriculture-performance-analysis" target="_blank" rel="noopener noreferrer">View Work <span>↗</span></a>
@@ -2442,19 +2475,19 @@
 </article></div>
   </section>
 
-  <!-- 01: HOME / SIMPLE MASON-STYLE LANDING -->
-  <section id="home" class="mason-home mason-home-simple">
-    <div class="home-simple-content">
-      <span class="home-role">AI · DATA · BUSINESS ANALYTICS</span>
-      <h1 class="home-simple-title">Hello, I'm <em>Riya.</em></h1>
-      <p class="home-caption">A curious mind exploring data, technology, and ideas that make an impact.</p>
-      <div class="home-simple-actions">
-        <a href="#about" class="home-simple-link">A little about me <span>↗</span></a>
-        <button type="button" class="home-simple-link home-open-projects" id="home-projects-toggle">Explore my work <span>↗</span></button>
-      </div>
+  <!-- 01: HOME / 3D WORKSPACE -->
+  <section id="home" class="mason-home">
+    <div class="home-nameplate"><span class="home-name">Riya</span><span class="home-role">AI &amp; DATA ANALYST</span></div>
+    <div class="desk-scene" id="desk-scene" aria-label="A 3D workspace with a laptop and coffee cup">
+      <div class="desk-halo"></div><div class="desk-back-panel"></div><div class="desk-side-panel"></div><div class="desk-platform"></div>
+      <div class="laptop-wrap" id="laptop-wrap"><div class="laptop-screen"><div class="laptop-screen-glass">
+        <span class="screen-kicker">PORTFOLIO / 2026</span><strong>Ideas into<br/><em>insights.</em></strong><span class="screen-caption">DATA · ANALYTICS · APPLIED AI</span><i class="screen-orbit"></i><i class="screen-orbit screen-orbit-two"></i>
+      </div></div><div class="laptop-base"><span></span></div></div>
+      <div class="desk-object desk-cup"><span></span></div><div class="desk-object desk-orb"><i></i></div>
+      <i class="desk-spark spark-a"></i><i class="desk-spark spark-b"></i><i class="desk-spark spark-c"></i>
     </div>
-    <div class="home-simple-orbit home-simple-orbit-one"></div>
-    <div class="home-simple-orbit home-simple-orbit-two"></div>
+    <p class="home-caption">A little space for the things I learn, build, and explore.</p>
+    <a class="home-scroll" href="#skills">SCROLL TO EXPLORE <span>↓</span></a>
   </section>
 
   <!-- 02: ABOUT SECTION -->
@@ -2681,20 +2714,45 @@
       const toggle = document.getElementById("projects-toggle");
       const drawer = document.getElementById("projects-drawer");
       const close = document.getElementById("projects-close");
-      const setDrawer = open => {
-        if (!toggle || !drawer) return;
-        drawer.hidden = !open;
-        toggle.setAttribute("aria-expanded", String(open));
+      const sourceProjects = [...document.querySelectorAll("#drawer-project-list .drawer-project")];
+      const carousel = document.getElementById("project-carousel");
+      const counter = document.getElementById("project-counter");
+      const prev = document.getElementById("project-prev");
+      const next = document.getElementById("project-next");
+      let activeProject = 0;
+      const renderProject = () => {
+        if (!sourceProjects.length || !carousel) return;
+        const item=sourceProjects[activeProject], number=item.querySelector(".drawer-project-no")?.textContent?.trim()||String(activeProject+1).padStart(2,"0");
+        const type=item.querySelector(".drawer-project-type")?.textContent?.trim()||"SELECTED WORK";
+        const title=item.querySelector("h3")?.textContent?.trim()||"Project";
+        const description=item.querySelector("p")?.textContent?.trim()||"";
+        const link=item.querySelector(".drawer-view")?.getAttribute("href")||"https://github.com/ri-ya24";
+        carousel.innerHTML="";
+        const card=document.createElement("article");card.className="project-feature";
+        const no=document.createElement("span");no.className="project-feature-no";no.textContent=number+" / "+String(sourceProjects.length).padStart(2,"0");
+        const category=document.createElement("span");category.className="project-feature-type";category.textContent=type;
+        const heading=document.createElement("h2");heading.textContent=title;
+        const copy=document.createElement("p");copy.textContent=description;
+        const repo=document.createElement("a");repo.className="project-repo";repo.href=link;repo.target="_blank";repo.rel="noopener noreferrer";repo.textContent="View Repository ↗";
+        card.append(no,category,heading,copy,repo);carousel.append(card);
+        if(counter)counter.textContent=String(activeProject+1).padStart(2,"0")+" / "+String(sourceProjects.length).padStart(2,"0");
       };
-      toggle?.addEventListener("click", () => setDrawer(drawer.hidden));
-      document.getElementById("home-projects-toggle")?.addEventListener("click", () => {
-        setDrawer(true);
-        window.scrollTo({top:0,behavior:"smooth"});
-      });
-      close?.addEventListener("click", () => setDrawer(false));
-      document.addEventListener("keydown", event => { if (event.key === "Escape") setDrawer(false); });
-      document.addEventListener("click", event => {
-        if (drawer && !drawer.hidden && !drawer.contains(event.target) && !toggle?.contains(event.target)) setDrawer(false);
+      const setDrawer = open => {
+        if(!toggle||!drawer)return;
+        drawer.hidden=!open;document.body.classList.toggle("projects-open",open);
+        toggle.setAttribute("aria-expanded",String(open));
+        if(open){activeProject=0;renderProject();}
+      };
+      toggle?.addEventListener("click",()=>setDrawer(drawer.hidden));
+      close?.addEventListener("click",()=>setDrawer(false));
+      prev?.addEventListener("click",()=>{activeProject=(activeProject-1+sourceProjects.length)%sourceProjects.length;renderProject();});
+      next?.addEventListener("click",()=>{activeProject=(activeProject+1)%sourceProjects.length;renderProject();});
+      document.addEventListener("keydown",event=>{
+        if(drawer&&!drawer.hidden){
+          if(event.key==="Escape")setDrawer(false);
+          if(event.key==="ArrowRight"){activeProject=(activeProject+1)%sourceProjects.length;renderProject();}
+          if(event.key==="ArrowLeft"){activeProject=(activeProject-1+sourceProjects.length)%sourceProjects.length;renderProject();}
+        }
       });
 
       const reveal = document.querySelectorAll(".reveal-up");
