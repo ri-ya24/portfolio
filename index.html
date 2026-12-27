@@ -1551,6 +1551,108 @@
       .butterfly-intro, .butterfly-trigger { transition: none !important; }
     }
 
+
+    /* Refined welcome screen: optical colour field + single-line message */
+    .butterfly-intro {
+      background:
+        radial-gradient(ellipse 42% 54% at 50% 49%, rgba(106, 65, 185, .30), transparent 72%),
+        radial-gradient(ellipse 38% 48% at 16% 18%, rgba(241, 71, 173, .23), transparent 72%),
+        radial-gradient(ellipse 40% 50% at 86% 78%, rgba(43, 119, 255, .25), transparent 72%),
+        radial-gradient(ellipse 70% 80% at 50% 50%, #111020 0%, #080811 72%);
+      border-bottom-color: rgba(170, 151, 255, .16);
+    }
+    .butterfly-intro::before {
+      opacity: .23;
+      background-size: 46px 46px;
+      background-image:
+        linear-gradient(rgba(194, 182, 255, .10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(194, 182, 255, .10) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at center, #000 8%, transparent 76%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 8%, transparent 76%);
+    }
+    .butterfly-intro::after {
+      width: min(88vw, 980px);
+      background: radial-gradient(circle, rgba(132, 99, 255, .20), rgba(237, 81, 190, .11) 35%, rgba(64, 135, 255, .10) 55%, transparent 72%);
+      filter: blur(42px);
+      transition: transform .22s ease-out, opacity .3s ease;
+    }
+    .intro-content {
+      width: min(100%, 880px);
+      min-height: 0;
+      padding: clamp(28px, 5vw, 58px) clamp(20px, 5vw, 64px) clamp(20px, 3vw, 36px);
+      border: 1px solid rgba(222, 213, 255, .14);
+      border-radius: 30px;
+      background:
+        linear-gradient(145deg, rgba(28, 22, 48, .54), rgba(10, 12, 29, .35)),
+        radial-gradient(ellipse at 50% 0%, rgba(190, 133, 255, .10), transparent 65%);
+      box-shadow: 0 28px 110px rgba(0, 0, 0, .46), 0 0 90px rgba(105, 91, 255, .08), inset 0 1px rgba(255,255,255,.09);
+      backdrop-filter: blur(28px) saturate(135%);
+      -webkit-backdrop-filter: blur(28px) saturate(135%);
+    }
+    .intro-welcome {
+      max-width: 780px;
+      font-size: clamp(2.05rem, 5.8vw, 4.55rem);
+      line-height: 1.08;
+      letter-spacing: -.065em;
+      font-weight: 500;
+      text-wrap: balance;
+      text-shadow: 0 0 34px rgba(184, 145, 255, .12);
+    }
+    .intro-welcome span {
+      background: linear-gradient(100deg, #ff9bd8 4%, #c6a4ff 48%, #79c8ff 96%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .butterfly-trigger {
+      width: clamp(250px, 38vw, 390px);
+      margin: 6px 0 0;
+      position: relative;
+      isolation: isolate;
+      filter: drop-shadow(0 0 30px rgba(137, 112, 255, .32));
+      --touch-x: 50%;
+      --touch-y: 50%;
+    }
+    .butterfly-trigger::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle at var(--touch-x) var(--touch-y),
+        rgba(255, 170, 226, .42), rgba(133, 150, 255, .25) 28%, rgba(93, 113, 255, .10) 48%, transparent 70%);
+      filter: blur(22px);
+      opacity: 0;
+      transform: scale(.72);
+      transition: opacity .35s ease, transform .55s cubic-bezier(.16,1,.3,1);
+      pointer-events: none;
+    }
+    .butterfly-trigger:hover::before,
+    .butterfly-trigger.is-touched::before,
+    .butterfly-trigger:focus-visible::before {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+    .butterfly-trigger:hover,
+    .butterfly-trigger.is-touched,
+    .butterfly-trigger:focus-visible {
+      filter: drop-shadow(0 0 38px rgba(235, 112, 205, .58)) drop-shadow(0 0 72px rgba(91, 145, 255, .38));
+    }
+    .butterfly-trigger.is-touched .butterfly-wings {
+      animation-duration: 1.35s;
+    }
+    .butterfly-wings {
+      filter: saturate(1.12) contrast(1.04);
+    }
+    .intro-spark {
+      box-shadow: 0 0 16px 4px rgba(174, 145, 255, .72);
+    }
+    @media (max-width: 600px) {
+      .intro-content { min-height: 0; padding: 34px 16px 18px; border-radius: 24px; }
+      .intro-welcome { font-size: clamp(2rem, 9vw, 3rem); }
+      .butterfly-trigger { width: min(76vw, 310px); margin-top: 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1564,9 +1666,7 @@
     <span class="intro-spark s3" aria-hidden="true"></span>
     <span class="intro-spark s4" aria-hidden="true"></span>
     <div class="intro-content">
-      <p class="intro-kicker">A personal portfolio · 2026</p>
-      <h1 class="intro-title">A world of <span>ideas</span><br/>begins here.</h1>
-      <p class="intro-subtitle">Curiosity, creativity and technology — welcome to my little corner of the internet.</p>
+      <h1 class="intro-title intro-welcome">Welcome to my little<br/><span>corner of internet</span></h1>
       <button class="butterfly-trigger" id="butterfly-trigger" type="button" aria-label="Enter Riya's portfolio">
         <svg class="butterfly-art" viewBox="0 0 300 270" role="img" aria-label="Glowing pink and blue butterfly">
           <defs>
@@ -1623,9 +1723,7 @@
           </g>
         </svg>
       </button>
-      <p class="intro-instruction">Touch the butterfly to enter</p>
     </div>
-    <div class="intro-scroll" aria-hidden="true">or scroll to explore ↓</div>
   </section>
 
 
@@ -1793,14 +1891,18 @@
       const butterflyButton = document.getElementById('butterfly-trigger');
       if (intro && butterflyButton) {
         const moveButterfly = (event) => {
-          if (event.pointerType === 'touch') return;
           const rect = intro.getBoundingClientRect();
           const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
           const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
-          intro.style.setProperty('--pointer-x', (dx * 22).toFixed(1) + 'px');
-          intro.style.setProperty('--pointer-y', (dy * 18).toFixed(1) + 'px');
-          butterflyButton.style.setProperty('--pointer-x', (dx * 10).toFixed(1) + 'px');
-          butterflyButton.style.setProperty('--pointer-y', (dy * 8).toFixed(1) + 'px');
+          intro.style.setProperty('--pointer-x', (dx * 28).toFixed(1) + 'px');
+          intro.style.setProperty('--pointer-y', (dy * 22).toFixed(1) + 'px');
+          butterflyButton.style.setProperty('--pointer-x', (dx * 12).toFixed(1) + 'px');
+          butterflyButton.style.setProperty('--pointer-y', (dy * 10).toFixed(1) + 'px');
+          const wingRect = butterflyButton.getBoundingClientRect();
+          const touchX = Math.max(0, Math.min(100, ((event.clientX - wingRect.left) / wingRect.width) * 100));
+          const touchY = Math.max(0, Math.min(100, ((event.clientY - wingRect.top) / wingRect.height) * 100));
+          butterflyButton.style.setProperty('--touch-x', touchX.toFixed(1) + '%');
+          butterflyButton.style.setProperty('--touch-y', touchY.toFixed(1) + '%');
         };
         intro.addEventListener('pointermove', moveButterfly, { passive: true });
         intro.addEventListener('pointerleave', () => {
@@ -1808,6 +1910,14 @@
           intro.style.setProperty('--pointer-y', '0px');
           butterflyButton.style.setProperty('--pointer-x', '0px');
           butterflyButton.style.setProperty('--pointer-y', '0px');
+        });
+        butterflyButton.addEventListener('pointerdown', () => {
+          butterflyButton.classList.add('is-touched');
+        }, { passive: true });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => {
+          butterflyButton.addEventListener(type, () => {
+            window.setTimeout(() => butterflyButton.classList.remove('is-touched'), 620);
+          }, { passive: true });
         });
         butterflyButton.addEventListener('click', () => {
           intro.classList.add('is-entering');
@@ -1892,7 +2002,6 @@
     <div class="exploring-label">
       <span class="label-num">03 /</span> <span class="label-text">CURRENTLY EXPLORING</span>
     </div>
-    <div class="year-badge">2026 →</div>
   </div>
 
   <!-- Main Heading -->
@@ -2457,7 +2566,7 @@
       Designed & built by <strong>Riya</strong>
     </div>
     <div class="footer-copy">
-      © 2026 Riya. All rights reserved.
+      © Riya. All rights reserved.
     </div>
     <div class="footer-links">
       <a href="https://www.linkedin.com/in/riya-singh-1696b7363/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
