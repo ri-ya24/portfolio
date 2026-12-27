@@ -2355,6 +2355,18 @@
     @media(max-width:900px){.home-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-section-card{min-height:155px}.mason-nav .nav-links{gap:0}.mason-nav .nav-link{padding:9px 9px;font-size:.75rem}}
     @media(max-width:640px){.navbar.mason-nav{top:10px;left:3%;width:94%;height:auto;min-height:58px;padding:8px 12px}.mason-nav .nav-brand{font-size:1.05rem}.mason-nav .nav-links{position:static;transform:none;display:flex;flex-wrap:wrap;justify-content:center;max-width:78%}.mason-nav .nav-link{padding:7px 8px;font-size:.68rem}.nav-resume{display:none}.mason-home{padding:100px 5% 30px;gap:35px}.home-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-section-card{min-height:135px;padding:17px 14px}.home-section-card-connect{grid-column:1/-1;min-height:105px}.home-card-title{font-size:1.15rem}.portfolio-viewer{padding:82px 3% 14px}.portfolio-viewer-panel{height:calc(100svh - 96px);border-radius:18px}.portfolio-viewer-content{padding:0 12px 14px}.portfolio-viewer-content>section{padding-top:25px!important}}
     @media(prefers-reduced-motion:reduce){.home-section-card,.portfolio-viewer{animation:none;transition:none}}
+
+    /* A quiet continuation of the Morpho butterfly atmosphere on the portfolio screen. */
+    .portfolio-butterfly-bg{position:fixed;inset:0;z-index:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;opacity:.16;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at center,#000 18%,transparent 82%)}
+    .portfolio-butterfly-bg .butterfly-art{width:min(94vw,1180px);height:auto;max-height:92svh;filter:blur(1.2px) drop-shadow(0 0 42px rgba(61,133,255,.22));animation:portfolio-morpho-float 15s ease-in-out infinite alternate}
+    .portfolio-butterfly-bg .morpho-wings{transform-origin:600px 390px;animation:portfolio-morpho-breathe 8s ease-in-out infinite alternate}
+    .portfolio-butterfly-bg .morpho-shimmer{animation:wing-shimmer 8s ease-in-out infinite}
+    .mason-home,.portfolio-viewer,.navbar.mason-nav{z-index:2}
+    .ambient-background{z-index:0}
+    @keyframes portfolio-morpho-float{from{transform:translate3d(-2.5%,1.5%,0) scale(.94)}to{transform:translate3d(2.5%,-1.5%,0) scale(1.04)}}
+    @keyframes portfolio-morpho-breathe{from{transform:scale(.985)}to{transform:scale(1.015)}}
+    @media(max-width:640px){.portfolio-butterfly-bg{opacity:.12}.portfolio-butterfly-bg .butterfly-art{width:135vw;max-width:none}}
+    @media(prefers-reduced-motion:reduce){.portfolio-butterfly-bg .butterfly-art,.portfolio-butterfly-bg .morpho-wings,.portfolio-butterfly-bg .morpho-shimmer{animation:none!important}}
   </style>
 </head>
 <body class="intro-screen">
@@ -2453,6 +2465,7 @@
 
 
   <!-- Ambient Background -->
+  <div class="portfolio-butterfly-bg" id="portfolio-butterfly-bg" aria-hidden="true"></div>
   <div class="ambient-background">
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
@@ -2541,7 +2554,7 @@
           <span><small>EDUCATION</small>BCA · University of Lucknow</span>
           <span><small>AREAS I EXPLORE</small>Data · BI · Applied AI</span>
         </div>
-        <a class="about-contact" href="mailto:riya.singh240206@gmail.com">Reach me <span>↗</span></a>
+        
       </div>
       <div class="about-photo-wrap">
         <div class="about-photo-orbit"></div>
@@ -2683,7 +2696,7 @@
     <div class="contact-grid">
 
       <!-- Email -->
-      <a href="mailto:riya.singh240206@gmail.com" class="contact-card reveal-up" style="transition-delay: 0.05s">
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=riya.singh240206@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-card reveal-up" style="transition-delay: 0.05s">
         <div class="contact-icon">✉</div>
         <div class="contact-card-title">Email</div>
         <div class="contact-card-action">Let's talk <span>→</span></div>
@@ -2724,7 +2737,7 @@
     <div class="footer-links">
       <a href="https://www.linkedin.com/in/riya-singh-1696b7363/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/ri-ya24" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="mailto:riya.singh240206@gmail.com">Email</a>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=riya.singh240206@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
     </div>
   </footer>
 
@@ -2739,6 +2752,15 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      const introButterfly = document.querySelector("#butterfly-trigger .butterfly-art");
+      const portfolioButterflyBg = document.getElementById("portfolio-butterfly-bg");
+      if(introButterfly && portfolioButterflyBg){
+        const backgroundButterfly=introButterfly.cloneNode(true);
+        backgroundButterfly.removeAttribute("role");
+        backgroundButterfly.removeAttribute("aria-label");
+        portfolioButterflyBg.appendChild(backgroundButterfly);
+      }
+
       const intro = document.getElementById("butterfly-intro");
       const butterflyButton = document.getElementById("butterfly-trigger");
       if (intro && butterflyButton) {
