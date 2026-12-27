@@ -1552,118 +1552,155 @@
     }
 
 
-    /* Butterfly becomes an atmospheric background layer, not a foreground object */
+    /* Morpho optical entrance: luminous wings behind a central glass specimen card */
     .butterfly-intro {
+      position: relative;
+      min-height: 100svh;
+      height: 100svh;
+      overflow: hidden;
       display: grid;
       place-items: center;
       padding: 0;
+      isolation: isolate;
       background:
-        radial-gradient(ellipse 58% 72% at 50% 48%, rgba(105, 71, 190, .24), transparent 72%),
-        radial-gradient(ellipse 42% 62% at 13% 24%, rgba(239, 73, 175, .24), transparent 72%),
-        radial-gradient(ellipse 46% 64% at 89% 77%, rgba(51, 125, 255, .27), transparent 72%),
-        #080812;
+        radial-gradient(ellipse 54% 72% at 2% 48%, rgba(25, 177, 190, .20), transparent 76%),
+        radial-gradient(ellipse 48% 78% at 100% 50%, rgba(42, 104, 255, .22), transparent 72%),
+        radial-gradient(ellipse 70% 90% at 50% 50%, #080b1a 0%, #050711 72%);
     }
     .butterfly-intro::before {
-      opacity: .18;
-      background-size: 52px 52px;
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: .34;
       background-image:
-        linear-gradient(rgba(194, 182, 255, .09) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(194, 182, 255, .09) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse at center, #000 8%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 8%, transparent 78%);
-    }
-    .butterfly-intro::after {
-      width: min(110vw, 1400px);
-      background: radial-gradient(ellipse at center, rgba(145, 104, 255, .20), rgba(236, 82, 190, .13) 38%, rgba(64, 135, 255, .12) 62%, transparent 76%);
-      filter: blur(54px);
-      transition: transform .2s ease-out, opacity .3s ease;
-    }
-    .intro-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      min-height: 100svh;
-      padding: 30px 22px;
-      display: grid;
-      place-items: center;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
+        linear-gradient(rgba(167, 190, 255, .11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 190, 255, .11) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
       pointer-events: none;
     }
-    .intro-welcome {
-      position: relative;
-      z-index: 3;
-      max-width: min(900px, 88vw);
-      margin: 0;
-      font-size: clamp(2.25rem, 6.1vw, 5.1rem);
-      line-height: 1.08;
-      letter-spacing: -.065em;
-      font-weight: 500;
-      text-wrap: balance;
-      color: rgba(255, 250, 255, .96);
-      text-shadow: 0 2px 28px rgba(8, 7, 20, .72), 0 0 46px rgba(181, 143, 255, .24);
-    }
-    .intro-welcome span {
-      background: linear-gradient(100deg, #ff9bd8 4%, #c6a4ff 48%, #79c8ff 96%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .butterfly-trigger {
+    .butterfly-intro::after {
+      content: "";
       position: absolute;
       z-index: 1;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      aspect-ratio: auto;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      place-items: center;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      pointer-events: auto;
-      filter: none;
-      transform: none;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
+      inset: -12%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 35% 44% at 50% 48%, rgba(238, 244, 255, .20), transparent 70%),
+        radial-gradient(ellipse 42% 38% at 50% 50%, rgba(45, 103, 255, .18), transparent 76%);
+      filter: blur(34px);
+      transform: translate(var(--pointer-x), var(--pointer-y));
+      transition: transform .2s ease-out;
+    }
+    .intro-grain { position:absolute; inset:0; z-index:2; opacity:.10; pointer-events:none; }
+    .intro-orbit {
+      position:absolute; z-index:1; width:min(78vw, 900px); aspect-ratio:1;
+      border:1px solid rgba(177,194,255,.10); border-radius:50%;
+      box-shadow:0 0 90px rgba(49,105,255,.08), inset 0 0 90px rgba(42,204,224,.04);
+      pointer-events:none;
+    }
+    .intro-orbit::before,.intro-orbit::after {
+      content:""; position:absolute; inset:8%; border:1px solid rgba(177,194,255,.08); border-radius:50%;
+    }
+    .intro-orbit::after { inset:17%; border-color:rgba(106,196,255,.08); }
+    .intro-spark { z-index:2; }
+    .butterfly-trigger {
+      position:absolute;
+      z-index:2;
+      inset:0;
+      width:100%;
+      height:100%;
+      margin:0;
+      padding:0;
+      border:0;
+      display:grid;
+      place-items:center;
+      background:transparent;
+      cursor:pointer;
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
     }
     .butterfly-art {
-      width: min(112vw, 1280px);
-      height: min(112vw, 104svh);
-      max-height: 104svh;
-      overflow: visible;
-      opacity: .48;
-      mix-blend-mode: screen;
-      filter: saturate(1.35) contrast(1.08) drop-shadow(0 0 34px rgba(161, 119, 255, .25));
-      transform: translate(var(--pointer-x), var(--pointer-y)) scale(1.02);
-      transition: opacity .45s ease, filter .45s ease, transform .3s ease-out;
+      display:block;
+      width:100%;
+      height:100%;
+      max-width:none;
+      max-height:none;
+      overflow:visible;
+      opacity:.98;
+      mix-blend-mode:screen;
+      transform:translate(var(--pointer-x),var(--pointer-y)) scale(1.015);
+      transition:filter .35s ease, transform .2s ease-out;
+      filter:saturate(1.12) contrast(1.06);
     }
     .butterfly-trigger:hover .butterfly-art,
-    .butterfly-trigger.is-touched .butterfly-art,
-    .butterfly-trigger:focus-visible .butterfly-art {
-      opacity: .78;
-      filter: saturate(1.65) contrast(1.12) drop-shadow(0 0 42px rgba(255, 117, 211, .48)) drop-shadow(0 0 80px rgba(86, 145, 255, .38));
+    .butterfly-trigger:focus-visible .butterfly-art,
+    .butterfly-trigger.is-touched .butterfly-art {
+      filter:saturate(1.55) contrast(1.12) brightness(1.12);
     }
-    .butterfly-wings {
-      transform-origin: 150px 140px;
-      animation: butterfly-float 6s ease-in-out infinite;
+    .morpho-wings {
+      transform-origin:600px 380px;
+      animation:morpho-breathe 6s ease-in-out infinite;
     }
-    .wing-shimmer { animation: wing-shimmer 3.8s ease-in-out infinite alternate; }
-    .butterfly-body { filter: drop-shadow(0 0 10px rgba(232, 209, 255, .95)); }
-    .intro-spark { opacity: .8; }
-    @media (max-width: 600px) {
-      .intro-content { min-height: 100svh; padding: 24px 16px; }
-      .intro-welcome { max-width: 90vw; font-size: clamp(2.05rem, 9vw, 3.35rem); }
-      .butterfly-art { width: 150vw; height: 92svh; max-height: none; opacity: .42; }
+    .morpho-shimmer { animation:morpho-shimmer 4s ease-in-out infinite alternate; }
+    .intro-content {
+      position:relative;
+      z-index:4;
+      width:min(324px, calc(100vw - 44px));
+      min-height:min(610px, 76svh);
+      padding:32px 22px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      border:1px solid rgba(222,231,255,.30);
+      border-radius:34px;
+      background:
+        linear-gradient(155deg, rgba(27,31,48,.66), rgba(15,20,39,.52) 54%, rgba(19,25,48,.60));
+      box-shadow:0 22px 90px rgba(0,0,0,.40), 0 0 48px rgba(95,139,255,.13), inset 0 1px rgba(255,255,255,.14);
+      backdrop-filter:blur(24px) saturate(125%);
+      -webkit-backdrop-filter:blur(24px) saturate(125%);
+      pointer-events:none;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .butterfly-art, .butterfly-wings, .wing-shimmer { transition: none !important; animation: none !important; }
+    .intro-welcome {
+      position:relative;
+      z-index:1;
+      max-width:100%;
+      margin:0;
+      color:#f8f8ff;
+      font-family:'Cormorant Garamond','Georgia',serif;
+      font-size:clamp(2.15rem, 4vw, 2.8rem);
+      font-weight:500;
+      line-height:1.06;
+      letter-spacing:-.035em;
+      text-wrap:balance;
+      text-shadow:0 2px 24px rgba(10,14,32,.5), 0 0 24px rgba(222,235,255,.12);
+    }
+    .intro-welcome span {
+      display:block;
+      margin-top:.08em;
+      color:#f8f8ff;
+      background:none;
+      -webkit-text-fill-color:currentColor;
+    }
+    .intro-spark.s1 { top:24%; left:19%; }
+    .intro-spark.s2 { top:32%; right:17%; }
+    .intro-spark.s3 { bottom:23%; left:24%; }
+    .intro-spark.s4 { bottom:27%; right:22%; }
+    .butterfly-intro.is-entering { opacity:0; filter:blur(12px); transform:scale(1.035); pointer-events:none; }
+    @keyframes morpho-breathe { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.018) translateY(-5px)} }
+    @keyframes morpho-shimmer { from{opacity:.82} to{opacity:1} }
+    @media(max-width:700px) {
+      .butterfly-intro { min-height:100svh; height:100svh; }
+      .butterfly-art { width:165%; height:100%; max-width:none; transform:translate(var(--pointer-x),var(--pointer-y)) scale(1.02); }
+      .intro-content { width:min(290px, calc(100vw - 48px)); min-height:min(520px, 70svh); border-radius:28px; padding:26px 20px; }
+      .intro-welcome { font-size:clamp(2rem, 9vw, 2.6rem); }
+      .intro-orbit { width:125vw; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .morpho-wings,.morpho-shimmer { animation:none!important; }
+      .butterfly-art,.butterfly-intro { transition:none!important; }
     }
 
   </style>
@@ -1678,64 +1715,87 @@
     <span class="intro-spark s2" aria-hidden="true"></span>
     <span class="intro-spark s3" aria-hidden="true"></span>
     <span class="intro-spark s4" aria-hidden="true"></span>
+
+    <button class="butterfly-trigger" id="butterfly-trigger" type="button" aria-label="Touch the Morpho butterfly to enter">
+      <svg class="butterfly-art" viewBox="0 0 1200 760" role="img" aria-label="Large luminous blue Morpho butterfly">
+        <defs>
+          <linearGradient id="morphoUpperL" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".28" stop-color="#eaf5ff"/>
+            <stop offset=".58" stop-color="#9cc9ff"/>
+            <stop offset=".82" stop-color="#246cff"/>
+            <stop offset="1" stop-color="#061b70"/>
+          </linearGradient>
+          <linearGradient id="morphoUpperR" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".28" stop-color="#eaf5ff"/>
+            <stop offset=".58" stop-color="#9cc9ff"/>
+            <stop offset=".82" stop-color="#246cff"/>
+            <stop offset="1" stop-color="#061b70"/>
+          </linearGradient>
+          <linearGradient id="morphoLowerL" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d9f8ff"/>
+            <stop offset=".38" stop-color="#77d9f5"/>
+            <stop offset=".72" stop-color="#377cff"/>
+            <stop offset="1" stop-color="#e77bc9"/>
+          </linearGradient>
+          <linearGradient id="morphoLowerR" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9f8ff"/>
+            <stop offset=".38" stop-color="#77d9f5"/>
+            <stop offset=".72" stop-color="#377cff"/>
+            <stop offset="1" stop-color="#e77bc9"/>
+          </linearGradient>
+          <radialGradient id="morphoCore">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".98"/>
+            <stop offset=".22" stop-color="#eff8ff" stop-opacity=".82"/>
+            <stop offset=".55" stop-color="#8bbcff" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#4e8dff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="morphoBloom" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="25"/>
+          </filter>
+          <filter id="morphoSoft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+          <pattern id="morphoDust" width="26" height="26" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="4" r="1.15" fill="#ffffff" opacity=".85"/>
+            <circle cx="17" cy="15" r=".7" fill="#c8e5ff" opacity=".8"/>
+          </pattern>
+        </defs>
+        <g class="morpho-wings">
+          <g filter="url(#morphoBloom)" opacity=".9">
+            <path d="M590 382 C510 286 430 92 260 108 C92 124 110 302 238 394 C322 455 472 430 590 410Z" fill="#1762ff"/>
+            <path d="M610 382 C690 286 770 92 940 108 C1108 124 1090 302 962 394 C878 455 728 430 610 410Z" fill="#1762ff"/>
+            <path d="M590 395 C478 410 300 414 270 548 C248 648 418 686 548 536Z" fill="#32b9ef"/>
+            <path d="M610 395 C722 410 900 414 930 548 C952 648 782 686 652 536Z" fill="#32b9ef"/>
+          </g>
+          <g class="morpho-shimmer">
+            <path d="M590 382 C510 286 430 92 260 108 C92 124 110 302 238 394 C322 455 472 430 590 410Z" fill="url(#morphoUpperL)" opacity=".92"/>
+            <path d="M610 382 C690 286 770 92 940 108 C1108 124 1090 302 962 394 C878 455 728 430 610 410Z" fill="url(#morphoUpperR)" opacity=".92"/>
+            <path d="M590 395 C478 410 300 414 270 548 C248 648 418 686 548 536Z" fill="url(#morphoLowerL)" opacity=".76"/>
+            <path d="M610 395 C722 410 900 414 930 548 C952 648 782 686 652 536Z" fill="url(#morphoLowerR)" opacity=".76"/>
+            <path d="M590 382 C510 286 430 92 260 108 C92 124 110 302 238 394 C322 455 472 430 590 410Z" fill="url(#morphoDust)" opacity=".52"/>
+            <path d="M610 382 C690 286 770 92 940 108 C1108 124 1090 302 962 394 C878 455 728 430 610 410Z" fill="url(#morphoDust)" opacity=".52"/>
+            <path d="M590 382 C510 286 430 92 260 108 C92 124 110 302 238 394 C322 455 472 430 590 410Z" fill="none" stroke="#e8f5ff" stroke-opacity=".72" stroke-width="3"/>
+            <path d="M610 382 C690 286 770 92 940 108 C1108 124 1090 302 962 394 C878 455 728 430 610 410Z" fill="none" stroke="#e8f5ff" stroke-opacity=".72" stroke-width="3"/>
+            <path d="M590 395 C478 410 300 414 270 548 C248 648 418 686 548 536Z" fill="none" stroke="#b6eaff" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M610 395 C722 410 900 414 930 548 C952 648 782 686 652 536Z" fill="none" stroke="#b6eaff" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M590 382 C472 300 344 192 184 210 M590 394 C450 390 340 348 228 300 M590 400 C462 460 390 510 340 588" fill="none" stroke="#ffffff" stroke-opacity=".36" stroke-width="3"/>
+            <path d="M610 382 C728 300 856 192 1016 210 M610 394 C750 390 860 348 972 300 M610 400 C738 460 810 510 860 588" fill="none" stroke="#ffffff" stroke-opacity=".36" stroke-width="3"/>
+          </g>
+          <ellipse cx="600" cy="390" rx="210" ry="245" fill="url(#morphoCore)" filter="url(#morphoSoft)"/>
+        </g>
+        <g class="butterfly-body" filter="url(#morphoSoft)">
+          <path d="M594 366 C568 302 566 260 586 226" fill="none" stroke="#f5fbff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M606 366 C632 302 634 260 614 226" fill="none" stroke="#f5fbff" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="600" cy="422" rx="11" ry="92" fill="#f8fbff"/>
+          <circle cx="600" cy="365" r="17" fill="#ffffff"/>
+        </g>
+      </svg>
+    </button>
+
     <div class="intro-content">
       <h1 class="intro-title intro-welcome">Welcome to my little<br/><span>corner of internet</span></h1>
-      <button class="butterfly-trigger" id="butterfly-trigger" type="button" aria-label="Enter Riya's portfolio">
-        <svg class="butterfly-art" viewBox="0 0 300 270" role="img" aria-label="Glowing pink and blue butterfly">
-          <defs>
-            <linearGradient id="wingLeft" x1="20" y1="20" x2="150" y2="150" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#ffb0e4"/>
-              <stop offset=".48" stop-color="#d66cff"/>
-              <stop offset="1" stop-color="#686dff"/>
-            </linearGradient>
-            <linearGradient id="wingRight" x1="150" y1="20" x2="280" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#8de0ff"/>
-              <stop offset=".48" stop-color="#638dff"/>
-              <stop offset="1" stop-color="#c17aff"/>
-            </linearGradient>
-            <linearGradient id="wingLowerL" x1="75" y1="125" x2="145" y2="245" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#f18ad9"/>
-              <stop offset="1" stop-color="#7b70ff"/>
-            </linearGradient>
-            <linearGradient id="wingLowerR" x1="155" y1="130" x2="235" y2="245" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#7bcaff"/>
-              <stop offset="1" stop-color="#9c76ff"/>
-            </linearGradient>
-            <radialGradient id="wingGlow">
-              <stop offset="0" stop-color="#fff" stop-opacity=".8"/>
-              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="butterflyBlur" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="8"/>
-            </filter>
-          </defs>
-          <g class="butterfly-wings">
-            <g opacity=".42" filter="url(#butterflyBlur)">
-              <path d="M145 132C116 48 51 8 22 43C-5 76 30 139 119 157C76 157 56 187 75 219C98 255 137 213 149 163Z" fill="#e66edb"/>
-              <path d="M155 132C184 48 249 8 278 43C305 76 270 139 181 157C224 157 244 187 225 219C202 255 163 213 151 163Z" fill="#6daaff"/>
-            </g>
-            <g class="wing-shimmer">
-              <path d="M145 132C116 48 51 8 22 43C-5 76 30 139 119 157C76 157 56 187 75 219C98 255 137 213 149 163Z" fill="url(#wingLeft)" stroke="#ffd5f3" stroke-opacity=".78" stroke-width="1.5"/>
-              <path d="M155 132C184 48 249 8 278 43C305 76 270 139 181 157C224 157 244 187 225 219C202 255 163 213 151 163Z" fill="url(#wingRight)" stroke="#c9eaff" stroke-opacity=".8" stroke-width="1.5"/>
-              <path d="M145 132C111 91 69 54 35 61C38 100 71 137 119 157" fill="none" stroke="#ffe6f8" stroke-opacity=".7" stroke-width="1.2"/>
-              <path d="M155 132C189 91 231 54 265 61C262 100 229 137 181 157" fill="none" stroke="#e2f5ff" stroke-opacity=".7" stroke-width="1.2"/>
-              <path d="M119 157C97 169 84 187 91 211C112 208 132 185 149 163" fill="none" stroke="#ffd7f5" stroke-opacity=".65" stroke-width="1.2"/>
-              <path d="M181 157C203 169 216 187 209 211C188 208 168 185 151 163" fill="none" stroke="#d6eaff" stroke-opacity=".65" stroke-width="1.2"/>
-              <path d="M145 132C117 118 91 111 63 115" fill="none" stroke="#fff" stroke-opacity=".28"/>
-              <path d="M155 132C183 118 209 111 237 115" fill="none" stroke="#fff" stroke-opacity=".28"/>
-            </g>
-            <ellipse cx="88" cy="92" rx="29" ry="17" fill="url(#wingGlow)" opacity=".35"/>
-            <ellipse cx="212" cy="92" rx="29" ry="17" fill="url(#wingGlow)" opacity=".35"/>
-          </g>
-          <g class="butterfly-body">
-            <path d="M146 100C132 76 130 61 139 49" fill="none" stroke="#f6dfff" stroke-width="2" stroke-linecap="round"/>
-            <path d="M154 100C168 76 170 61 161 49" fill="none" stroke="#d5eaff" stroke-width="2" stroke-linecap="round"/>
-            <ellipse cx="150" cy="149" rx="6" ry="37" fill="#f3e9ff"/>
-            <circle cx="150" cy="108" r="7" fill="#fff3ff"/>
-            <path d="M150 159C148 177 146 189 140 198M150 159C152 177 154 189 160 198" stroke="#e7d7ff" stroke-width="1.5" stroke-linecap="round"/>
-          </g>
-        </svg>
-      </button>
     </div>
   </section>
 
