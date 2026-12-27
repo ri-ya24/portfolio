@@ -2181,6 +2181,22 @@
 
 
     /* MASON-INSPIRED PORTFOLIO EXPERIENCE — butterfly palette */
+    /* Simple landing: preserve Mason's clean page flow, no decorative laptop scene. */
+    .mason-home-simple{min-height:calc(100svh - 10px);padding:140px 7% 90px;display:grid;place-items:center;text-align:center;overflow:hidden;position:relative}
+    .home-simple-content{position:relative;z-index:2;max-width:760px}
+    .home-simple-title{margin:24px 0 18px;font:600 clamp(3.4rem,8vw,6.8rem)/.98 'Cormorant Garamond',Georgia,serif;letter-spacing:-.055em;color:#f7f5fc}
+    .home-simple-title em{font-style:normal;background:linear-gradient(105deg,#f0a4d2 5%,#a8c9ff 58%,#79dce8);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .mason-home-simple .home-role{display:inline-block;color:#b8cfff;font-size:.68rem;letter-spacing:.24em}
+    .mason-home-simple .home-caption{max-width:490px;margin:0 auto;color:#aaa8b8;font-size:1rem;line-height:1.8}
+    .home-simple-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .home-simple-link{display:inline-flex;align-items:center;gap:12px;padding:13px 19px;border:1px solid rgba(190,205,245,.2);border-radius:999px;background:rgba(255,255,255,.045);color:#f3effb;text-decoration:none;font:500 .82rem var(--font-body);cursor:pointer;transition:all .3s ease}
+    .home-simple-link span{color:#e9a3d0}
+    .home-simple-link:hover{transform:translateY(-2px);border-color:rgba(164,194,255,.52);box-shadow:0 0 25px rgba(115,157,245,.13),0 0 28px rgba(225,135,192,.08)}
+    .home-simple-orbit{position:absolute;pointer-events:none;border:1px solid rgba(157,190,255,.11);border-radius:50%;filter:drop-shadow(0 0 22px rgba(122,165,255,.1));animation:orbit-breathe 12s ease-in-out infinite alternate}
+    .home-simple-orbit-one{width:min(70vw,720px);aspect-ratio:1;right:-23%;top:5%}
+    .home-simple-orbit-two{width:min(52vw,520px);aspect-ratio:1;left:-22%;bottom:-22%;border-color:rgba(231,151,207,.1);animation-delay:-5s}
+    @media(max-width:600px){.mason-home-simple{min-height:82svh;padding:120px 6% 70px}.home-simple-title{font-size:clamp(3.1rem,15vw,5rem)}.home-simple-actions{gap:9px}.home-simple-link{padding:12px 15px}}
+
     .navbar.mason-nav{top:22px;left:3%;width:94%;height:64px;padding:0 12px 0 22px;border:1px solid rgba(211,220,255,.15);border-radius:999px;background:rgba(12,13,23,.72);box-shadow:0 14px 42px rgba(0,0,0,.22);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
     .mason-nav .nav-brand{font:700 1.3rem var(--font-heading);letter-spacing:-.06em}
     .mason-nav .nav-links{position:absolute;left:50%;transform:translateX(-50%);gap:8px;align-items:center}
@@ -2426,34 +2442,19 @@
 </article></div>
   </section>
 
-  <!-- 01: HOME / MASON-INSPIRED WORKSPACE -->
-  <section id="home" class="mason-home">
-    <div class="home-nameplate">
-      <span class="home-name">Riya</span>
+  <!-- 01: HOME / SIMPLE MASON-STYLE LANDING -->
+  <section id="home" class="mason-home mason-home-simple">
+    <div class="home-simple-content">
       <span class="home-role">AI · DATA · BUSINESS ANALYTICS</span>
-    </div>
-    <div class="desk-scene" aria-label="A softly illuminated digital workspace">
-      <div class="desk-halo"></div>
-      <div class="desk-back-panel"></div>
-      <div class="desk-side-panel"></div>
-      <div class="desk-platform"></div>
-      <div class="laptop-wrap">
-        <div class="laptop-screen">
-          <div class="laptop-screen-glass">
-            <span class="screen-kicker">WELCOME TO MY PORTFOLIO</span>
-            <strong>Ideas into<br/><em>insight.</em></strong>
-            <span class="screen-caption">A LITTLE SPACE FOR WHAT I BUILD</span>
-            <div class="screen-orbit screen-orbit-one"></div><div class="screen-orbit screen-orbit-two"></div>
-          </div>
-        </div>
-        <div class="laptop-base"><span></span></div>
+      <h1 class="home-simple-title">Hello, I'm <em>Riya.</em></h1>
+      <p class="home-caption">A curious mind exploring data, technology, and ideas that make an impact.</p>
+      <div class="home-simple-actions">
+        <a href="#about" class="home-simple-link">A little about me <span>↗</span></a>
+        <button type="button" class="home-simple-link home-open-projects" id="home-projects-toggle">Explore my work <span>↗</span></button>
       </div>
-      <div class="desk-object desk-cup"><span></span></div>
-      <div class="desk-object desk-orb"><i></i></div>
-      <div class="desk-spark spark-a"></div><div class="desk-spark spark-b"></div><div class="desk-spark spark-c"></div>
     </div>
-    <p class="home-caption">Curious by nature. Building with data, exploring with AI.</p>
-    <a href="#about" class="home-scroll">SCROLL TO EXPLORE <span>↓</span></a>
+    <div class="home-simple-orbit home-simple-orbit-one"></div>
+    <div class="home-simple-orbit home-simple-orbit-two"></div>
   </section>
 
   <!-- 02: ABOUT SECTION -->
@@ -2686,6 +2687,10 @@
         toggle.setAttribute("aria-expanded", String(open));
       };
       toggle?.addEventListener("click", () => setDrawer(drawer.hidden));
+      document.getElementById("home-projects-toggle")?.addEventListener("click", () => {
+        setDrawer(true);
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
       close?.addEventListener("click", () => setDrawer(false));
       document.addEventListener("keydown", event => { if (event.key === "Escape") setDrawer(false); });
       document.addEventListener("click", event => {
