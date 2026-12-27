@@ -1333,9 +1333,301 @@
         padding: 32px 5% 40px;
       }
     }
+  
+    /* 00A. BUTTERFLY INTRO — isolated opening experience */
+    .butterfly-intro {
+      --pointer-x: 0px;
+      --pointer-y: 0px;
+      min-height: 100svh;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 72px 24px;
+      color: #f7f4ff;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(83, 47, 122, .22), transparent 43%),
+        radial-gradient(ellipse at 18% 18%, rgba(236, 76, 168, .12), transparent 34%),
+        radial-gradient(ellipse at 82% 78%, rgba(55, 119, 255, .14), transparent 38%),
+        #07070d;
+      border-bottom: 1px solid rgba(190, 169, 255, .12);
+      transition: opacity .8s ease, filter .8s ease, transform .8s ease;
+    }
+    .butterfly-intro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .34;
+      background-image:
+        linear-gradient(rgba(180, 171, 220, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 171, 220, .07) 1px, transparent 1px);
+      background-size: 58px 58px;
+      mask-image: radial-gradient(ellipse at center, #000 18%, transparent 78%);
+      pointer-events: none;
+    }
+    .butterfly-intro::after {
+      content: "";
+      position: absolute;
+      width: min(70vw, 760px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(111, 83, 255, .12), rgba(230, 77, 181, .07) 38%, transparent 69%);
+      filter: blur(28px);
+      transform: translate(var(--pointer-x), var(--pointer-y));
+      transition: transform .35s ease-out;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .intro-grain {
+      position: absolute;
+      inset: 0;
+      opacity: .12;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+    }
+    .intro-orbit {
+      position: absolute;
+      width: min(74vw, 650px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(183, 165, 255, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 80px rgba(97, 89, 255, .05), inset 0 0 80px rgba(225, 93, 189, .035);
+      pointer-events: none;
+    }
+    .intro-orbit::before, .intro-orbit::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(183, 165, 255, .09);
+      border-radius: 50%;
+      inset: 8%;
+    }
+    .intro-orbit::after { inset: 17%; border-color: rgba(235, 133, 215, .08); }
+    .intro-content {
+      width: min(100%, 720px);
+      min-height: min(76svh, 700px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(28px, 6vw, 64px);
+      border: 1px solid rgba(222, 213, 255, .17);
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(23, 19, 39, .64), rgba(12, 13, 27, .43));
+      box-shadow: 0 28px 100px rgba(0, 0, 0, .38), inset 0 1px rgba(255,255,255,.07);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      position: relative;
+      z-index: 1;
+    }
+    .intro-kicker {
+      font: 600 .72rem/1.4 'Inter', sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: #c4b8ff;
+      margin-bottom: 18px;
+    }
+    .intro-title {
+      font: 500 clamp(2.3rem, 6vw, 4.7rem)/1.02 'Space Grotesk', sans-serif;
+      letter-spacing: -.055em;
+      color: #faf8ff;
+      margin: 0;
+    }
+    .intro-title span {
+      background: linear-gradient(100deg, #ff9bd8 8%, #c8a7ff 48%, #79baff 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .intro-subtitle {
+      max-width: 440px;
+      margin: 18px auto 0;
+      color: rgba(235, 231, 250, .7);
+      font: 400 clamp(.88rem, 2vw, 1rem)/1.7 'Inter', sans-serif;
+    }
+    .butterfly-trigger {
+      width: clamp(190px, 31vw, 290px);
+      aspect-ratio: 1.12;
+      margin: 16px 0 10px;
+      border: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(137, 112, 255, .26));
+      transform: translate(var(--pointer-x), var(--pointer-y));
+      transition: transform .25s ease-out, filter .35s ease;
+      touch-action: manipulation;
+    }
+    .butterfly-trigger:hover, .butterfly-trigger:focus-visible {
+      filter: drop-shadow(0 0 34px rgba(235, 112, 205, .48)) drop-shadow(0 0 55px rgba(91, 145, 255, .28));
+      outline: none;
+    }
+    .butterfly-art { width: 100%; height: 100%; overflow: visible; }
+    .butterfly-wings {
+      transform-origin: 150px 140px;
+      animation: butterfly-float 4.8s ease-in-out infinite;
+    }
+    .wing-shimmer { animation: wing-shimmer 5s ease-in-out infinite alternate; }
+    .butterfly-body { filter: drop-shadow(0 0 8px rgba(232, 209, 255, .9)); }
+    .intro-spark {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #d9caff;
+      box-shadow: 0 0 12px 3px rgba(174, 145, 255, .6);
+      animation: spark-drift 5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .intro-spark.s1 { top: 24%; left: 19%; }
+    .intro-spark.s2 { top: 32%; right: 17%; animation-delay: -2s; background: #ffb5e5; }
+    .intro-spark.s3 { bottom: 23%; left: 24%; animation-delay: -1s; }
+    .intro-spark.s4 { bottom: 27%; right: 22%; animation-delay: -3s; background: #a9caff; }
+    .intro-instruction {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      color: rgba(236, 230, 255, .72);
+      font: 500 .72rem/1.4 'Inter', sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .intro-instruction::before, .intro-instruction::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(205, 183, 255, .7));
+    }
+    .intro-instruction::after { transform: rotate(180deg); }
+    .intro-scroll {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(229, 222, 249, .48);
+      font: 500 .62rem/1.4 'Inter', sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .butterfly-intro.is-entering {
+      opacity: 0;
+      filter: blur(12px);
+      transform: scale(1.035);
+      pointer-events: none;
+    }
+    @keyframes butterfly-float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+    @keyframes wing-shimmer {
+      0% { opacity: .84; }
+      100% { opacity: 1; }
+    }
+    @keyframes spark-drift {
+      from { transform: translate3d(0, 0, 0); opacity: .35; }
+      to { transform: translate3d(10px, -17px, 0); opacity: .95; }
+    }
+    @media (max-width: 600px) {
+      .butterfly-intro { padding: 22px 14px 52px; }
+      .intro-content { min-height: 78svh; padding: 28px 18px; border-radius: 26px; }
+      .intro-orbit { width: 92vw; }
+      .butterfly-trigger { width: min(66vw, 250px); margin: 20px 0 12px; }
+      .intro-spark.s1 { left: 9%; }
+      .intro-spark.s2 { right: 8%; }
+      .intro-spark.s3 { left: 11%; }
+      .intro-spark.s4 { right: 10%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .butterfly-wings, .wing-shimmer, .intro-spark { animation: none !important; }
+      .butterfly-intro, .butterfly-trigger { transition: none !important; }
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- 00: INTERACTIVE BUTTERFLY ENTRANCE -->
+  <section class="butterfly-intro" id="butterfly-intro" aria-label="Portfolio introduction">
+    <div class="intro-grain" aria-hidden="true"></div>
+    <div class="intro-orbit" aria-hidden="true"></div>
+    <span class="intro-spark s1" aria-hidden="true"></span>
+    <span class="intro-spark s2" aria-hidden="true"></span>
+    <span class="intro-spark s3" aria-hidden="true"></span>
+    <span class="intro-spark s4" aria-hidden="true"></span>
+    <div class="intro-content">
+      <p class="intro-kicker">A personal portfolio · 2026</p>
+      <h1 class="intro-title">A world of <span>ideas</span><br/>begins here.</h1>
+      <p class="intro-subtitle">Curiosity, creativity and technology — welcome to my little corner of the internet.</p>
+      <button class="butterfly-trigger" id="butterfly-trigger" type="button" aria-label="Enter Riya's portfolio">
+        <svg class="butterfly-art" viewBox="0 0 300 270" role="img" aria-label="Glowing pink and blue butterfly">
+          <defs>
+            <linearGradient id="wingLeft" x1="20" y1="20" x2="150" y2="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#ffb0e4"/>
+              <stop offset=".48" stop-color="#d66cff"/>
+              <stop offset="1" stop-color="#686dff"/>
+            </linearGradient>
+            <linearGradient id="wingRight" x1="150" y1="20" x2="280" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#8de0ff"/>
+              <stop offset=".48" stop-color="#638dff"/>
+              <stop offset="1" stop-color="#c17aff"/>
+            </linearGradient>
+            <linearGradient id="wingLowerL" x1="75" y1="125" x2="145" y2="245" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#f18ad9"/>
+              <stop offset="1" stop-color="#7b70ff"/>
+            </linearGradient>
+            <linearGradient id="wingLowerR" x1="155" y1="130" x2="235" y2="245" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#7bcaff"/>
+              <stop offset="1" stop-color="#9c76ff"/>
+            </linearGradient>
+            <radialGradient id="wingGlow">
+              <stop offset="0" stop-color="#fff" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="butterflyBlur" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8"/>
+            </filter>
+          </defs>
+          <g class="butterfly-wings">
+            <g opacity=".42" filter="url(#butterflyBlur)">
+              <path d="M145 132C116 48 51 8 22 43C-5 76 30 139 119 157C76 157 56 187 75 219C98 255 137 213 149 163Z" fill="#e66edb"/>
+              <path d="M155 132C184 48 249 8 278 43C305 76 270 139 181 157C224 157 244 187 225 219C202 255 163 213 151 163Z" fill="#6daaff"/>
+            </g>
+            <g class="wing-shimmer">
+              <path d="M145 132C116 48 51 8 22 43C-5 76 30 139 119 157C76 157 56 187 75 219C98 255 137 213 149 163Z" fill="url(#wingLeft)" stroke="#ffd5f3" stroke-opacity=".78" stroke-width="1.5"/>
+              <path d="M155 132C184 48 249 8 278 43C305 76 270 139 181 157C224 157 244 187 225 219C202 255 163 213 151 163Z" fill="url(#wingRight)" stroke="#c9eaff" stroke-opacity=".8" stroke-width="1.5"/>
+              <path d="M145 132C111 91 69 54 35 61C38 100 71 137 119 157" fill="none" stroke="#ffe6f8" stroke-opacity=".7" stroke-width="1.2"/>
+              <path d="M155 132C189 91 231 54 265 61C262 100 229 137 181 157" fill="none" stroke="#e2f5ff" stroke-opacity=".7" stroke-width="1.2"/>
+              <path d="M119 157C97 169 84 187 91 211C112 208 132 185 149 163" fill="none" stroke="#ffd7f5" stroke-opacity=".65" stroke-width="1.2"/>
+              <path d="M181 157C203 169 216 187 209 211C188 208 168 185 151 163" fill="none" stroke="#d6eaff" stroke-opacity=".65" stroke-width="1.2"/>
+              <path d="M145 132C117 118 91 111 63 115" fill="none" stroke="#fff" stroke-opacity=".28"/>
+              <path d="M155 132C183 118 209 111 237 115" fill="none" stroke="#fff" stroke-opacity=".28"/>
+            </g>
+            <ellipse cx="88" cy="92" rx="29" ry="17" fill="url(#wingGlow)" opacity=".35"/>
+            <ellipse cx="212" cy="92" rx="29" ry="17" fill="url(#wingGlow)" opacity=".35"/>
+          </g>
+          <g class="butterfly-body">
+            <path d="M146 100C132 76 130 61 139 49" fill="none" stroke="#f6dfff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M154 100C168 76 170 61 161 49" fill="none" stroke="#d5eaff" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="150" cy="149" rx="6" ry="37" fill="#f3e9ff"/>
+            <circle cx="150" cy="108" r="7" fill="#fff3ff"/>
+            <path d="M150 159C148 177 146 189 140 198M150 159C152 177 154 189 160 198" stroke="#e7d7ff" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </button>
+      <p class="intro-instruction">Touch the butterfly to enter</p>
+    </div>
+    <div class="intro-scroll" aria-hidden="true">or scroll to explore ↓</div>
+  </section>
+
 
   <!-- Ambient Background -->
   <div class="ambient-background">
@@ -1495,6 +1787,37 @@
   <!-- JS for Scroll Animations -->
   <script>
     document.addEventListener("DOMContentLoaded", function() {
+
+      // Butterfly entrance: touch/click to reveal the existing portfolio.
+      const intro = document.getElementById('butterfly-intro');
+      const butterflyButton = document.getElementById('butterfly-trigger');
+      if (intro && butterflyButton) {
+        const moveButterfly = (event) => {
+          if (event.pointerType === 'touch') return;
+          const rect = intro.getBoundingClientRect();
+          const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
+          const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
+          intro.style.setProperty('--pointer-x', (dx * 22).toFixed(1) + 'px');
+          intro.style.setProperty('--pointer-y', (dy * 18).toFixed(1) + 'px');
+          butterflyButton.style.setProperty('--pointer-x', (dx * 10).toFixed(1) + 'px');
+          butterflyButton.style.setProperty('--pointer-y', (dy * 8).toFixed(1) + 'px');
+        };
+        intro.addEventListener('pointermove', moveButterfly, { passive: true });
+        intro.addEventListener('pointerleave', () => {
+          intro.style.setProperty('--pointer-x', '0px');
+          intro.style.setProperty('--pointer-y', '0px');
+          butterflyButton.style.setProperty('--pointer-x', '0px');
+          butterflyButton.style.setProperty('--pointer-y', '0px');
+        });
+        butterflyButton.addEventListener('click', () => {
+          intro.classList.add('is-entering');
+          window.setTimeout(() => {
+            const home = document.getElementById('home');
+            if (home) home.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 420);
+        });
+      }
+
       // General Reveal Up Elements
       const revealElements = document.querySelectorAll('.reveal-up');
       
