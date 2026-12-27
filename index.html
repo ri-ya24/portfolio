@@ -1552,51 +1552,60 @@
     }
 
 
-    /* Refined welcome screen: optical colour field + single-line message */
+    /* Butterfly becomes an atmospheric background layer, not a foreground object */
     .butterfly-intro {
+      display: grid;
+      place-items: center;
+      padding: 0;
       background:
-        radial-gradient(ellipse 42% 54% at 50% 49%, rgba(106, 65, 185, .30), transparent 72%),
-        radial-gradient(ellipse 38% 48% at 16% 18%, rgba(241, 71, 173, .23), transparent 72%),
-        radial-gradient(ellipse 40% 50% at 86% 78%, rgba(43, 119, 255, .25), transparent 72%),
-        radial-gradient(ellipse 70% 80% at 50% 50%, #111020 0%, #080811 72%);
-      border-bottom-color: rgba(170, 151, 255, .16);
+        radial-gradient(ellipse 58% 72% at 50% 48%, rgba(105, 71, 190, .24), transparent 72%),
+        radial-gradient(ellipse 42% 62% at 13% 24%, rgba(239, 73, 175, .24), transparent 72%),
+        radial-gradient(ellipse 46% 64% at 89% 77%, rgba(51, 125, 255, .27), transparent 72%),
+        #080812;
     }
     .butterfly-intro::before {
-      opacity: .23;
-      background-size: 46px 46px;
+      opacity: .18;
+      background-size: 52px 52px;
       background-image:
-        linear-gradient(rgba(194, 182, 255, .10) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(194, 182, 255, .10) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse at center, #000 8%, transparent 76%);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 8%, transparent 76%);
+        linear-gradient(rgba(194, 182, 255, .09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(194, 182, 255, .09) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at center, #000 8%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 8%, transparent 78%);
     }
     .butterfly-intro::after {
-      width: min(88vw, 980px);
-      background: radial-gradient(circle, rgba(132, 99, 255, .20), rgba(237, 81, 190, .11) 35%, rgba(64, 135, 255, .10) 55%, transparent 72%);
-      filter: blur(42px);
-      transition: transform .22s ease-out, opacity .3s ease;
+      width: min(110vw, 1400px);
+      background: radial-gradient(ellipse at center, rgba(145, 104, 255, .20), rgba(236, 82, 190, .13) 38%, rgba(64, 135, 255, .12) 62%, transparent 76%);
+      filter: blur(54px);
+      transition: transform .2s ease-out, opacity .3s ease;
     }
     .intro-content {
-      width: min(100%, 880px);
-      min-height: 0;
-      padding: clamp(28px, 5vw, 58px) clamp(20px, 5vw, 64px) clamp(20px, 3vw, 36px);
-      border: 1px solid rgba(222, 213, 255, .14);
-      border-radius: 30px;
-      background:
-        linear-gradient(145deg, rgba(28, 22, 48, .54), rgba(10, 12, 29, .35)),
-        radial-gradient(ellipse at 50% 0%, rgba(190, 133, 255, .10), transparent 65%);
-      box-shadow: 0 28px 110px rgba(0, 0, 0, .46), 0 0 90px rgba(105, 91, 255, .08), inset 0 1px rgba(255,255,255,.09);
-      backdrop-filter: blur(28px) saturate(135%);
-      -webkit-backdrop-filter: blur(28px) saturate(135%);
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100svh;
+      padding: 30px 22px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      pointer-events: none;
     }
     .intro-welcome {
-      max-width: 780px;
-      font-size: clamp(2.05rem, 5.8vw, 4.55rem);
+      position: relative;
+      z-index: 3;
+      max-width: min(900px, 88vw);
+      margin: 0;
+      font-size: clamp(2.25rem, 6.1vw, 5.1rem);
       line-height: 1.08;
       letter-spacing: -.065em;
       font-weight: 500;
       text-wrap: balance;
-      text-shadow: 0 0 34px rgba(184, 145, 255, .12);
+      color: rgba(255, 250, 255, .96);
+      text-shadow: 0 2px 28px rgba(8, 7, 20, .72), 0 0 46px rgba(181, 143, 255, .24);
     }
     .intro-welcome span {
       background: linear-gradient(100deg, #ff9bd8 4%, #c6a4ff 48%, #79c8ff 96%);
@@ -1605,52 +1614,56 @@
       color: transparent;
     }
     .butterfly-trigger {
-      width: clamp(250px, 38vw, 390px);
-      margin: 6px 0 0;
-      position: relative;
-      isolation: isolate;
-      filter: drop-shadow(0 0 30px rgba(137, 112, 255, .32));
-      --touch-x: 50%;
-      --touch-y: 50%;
-    }
-    .butterfly-trigger::before {
-      content: "";
       position: absolute;
-      z-index: -1;
-      inset: 8%;
-      border-radius: 50%;
-      background: radial-gradient(circle at var(--touch-x) var(--touch-y),
-        rgba(255, 170, 226, .42), rgba(133, 150, 255, .25) 28%, rgba(93, 113, 255, .10) 48%, transparent 70%);
-      filter: blur(22px);
-      opacity: 0;
-      transform: scale(.72);
-      transition: opacity .35s ease, transform .55s cubic-bezier(.16,1,.3,1);
-      pointer-events: none;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      filter: none;
+      transform: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
-    .butterfly-trigger:hover::before,
-    .butterfly-trigger.is-touched::before,
-    .butterfly-trigger:focus-visible::before {
-      opacity: 1;
-      transform: scale(1.18);
+    .butterfly-art {
+      width: min(112vw, 1280px);
+      height: min(112vw, 104svh);
+      max-height: 104svh;
+      overflow: visible;
+      opacity: .48;
+      mix-blend-mode: screen;
+      filter: saturate(1.35) contrast(1.08) drop-shadow(0 0 34px rgba(161, 119, 255, .25));
+      transform: translate(var(--pointer-x), var(--pointer-y)) scale(1.02);
+      transition: opacity .45s ease, filter .45s ease, transform .3s ease-out;
     }
-    .butterfly-trigger:hover,
-    .butterfly-trigger.is-touched,
-    .butterfly-trigger:focus-visible {
-      filter: drop-shadow(0 0 38px rgba(235, 112, 205, .58)) drop-shadow(0 0 72px rgba(91, 145, 255, .38));
-    }
-    .butterfly-trigger.is-touched .butterfly-wings {
-      animation-duration: 1.35s;
+    .butterfly-trigger:hover .butterfly-art,
+    .butterfly-trigger.is-touched .butterfly-art,
+    .butterfly-trigger:focus-visible .butterfly-art {
+      opacity: .78;
+      filter: saturate(1.65) contrast(1.12) drop-shadow(0 0 42px rgba(255, 117, 211, .48)) drop-shadow(0 0 80px rgba(86, 145, 255, .38));
     }
     .butterfly-wings {
-      filter: saturate(1.12) contrast(1.04);
+      transform-origin: 150px 140px;
+      animation: butterfly-float 6s ease-in-out infinite;
     }
-    .intro-spark {
-      box-shadow: 0 0 16px 4px rgba(174, 145, 255, .72);
-    }
+    .wing-shimmer { animation: wing-shimmer 3.8s ease-in-out infinite alternate; }
+    .butterfly-body { filter: drop-shadow(0 0 10px rgba(232, 209, 255, .95)); }
+    .intro-spark { opacity: .8; }
     @media (max-width: 600px) {
-      .intro-content { min-height: 0; padding: 34px 16px 18px; border-radius: 24px; }
-      .intro-welcome { font-size: clamp(2rem, 9vw, 3rem); }
-      .butterfly-trigger { width: min(76vw, 310px); margin-top: 12px; }
+      .intro-content { min-height: 100svh; padding: 24px 16px; }
+      .intro-welcome { max-width: 90vw; font-size: clamp(2.05rem, 9vw, 3.35rem); }
+      .butterfly-art { width: 150vw; height: 92svh; max-height: none; opacity: .42; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .butterfly-art, .butterfly-wings, .wing-shimmer { transition: none !important; animation: none !important; }
     }
 
   </style>
