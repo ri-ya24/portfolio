@@ -2179,6 +2179,93 @@
       .certifications-section .cert-btn::before { transition: none; }
     }
 
+
+    /* MASON-INSPIRED PORTFOLIO EXPERIENCE — butterfly palette */
+    .navbar.mason-nav{top:22px;left:3%;width:94%;height:64px;padding:0 12px 0 22px;border:1px solid rgba(211,220,255,.15);border-radius:999px;background:rgba(12,13,23,.72);box-shadow:0 14px 42px rgba(0,0,0,.22);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+    .mason-nav .nav-brand{font:700 1.3rem var(--font-heading);letter-spacing:-.06em}
+    .mason-nav .nav-links{position:absolute;left:50%;transform:translateX(-50%);gap:8px;align-items:center}
+    .mason-nav .nav-link{border:0;background:transparent;padding:10px 17px;border-radius:999px;color:#c4c2d1;font:500 .9rem var(--font-body);cursor:pointer;text-decoration:none}
+    .mason-nav .nav-link:hover,.mason-nav .nav-link:focus-visible{background:rgba(138,190,255,.11);color:#f7f5ff;outline:none}
+    .nav-chevron{display:inline-block;margin-left:5px;color:#e6a4d1;transition:transform .3s ease}
+    .mason-nav .nav-project-toggle[aria-expanded="true"] .nav-chevron{transform:rotate(180deg)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .nav-resume,.nav-mail{display:grid;place-items:center;text-decoration:none;color:#f5f2ff;border:1px solid rgba(205,215,255,.14);background:rgba(255,255,255,.055);transition:all .3s ease}
+    .nav-resume{height:42px;padding:0 23px;border-radius:999px;font-size:.68rem;letter-spacing:.22em}
+    .nav-mail{width:42px;height:42px;border-radius:50%;font-size:1.15rem}
+    .nav-resume:hover,.nav-mail:hover{border-color:rgba(240,164,216,.5);box-shadow:0 0 24px rgba(227,140,203,.14);color:#fff}
+    .mason-home{min-height:100svh;padding:122px 5% 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
+    .mason-home::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 48% at 18% 48%,rgba(64,132,220,.11),transparent 75%),radial-gradient(ellipse 42% 48% at 84% 42%,rgba(207,105,174,.095),transparent 75%);animation:home-aurora 20s ease-in-out infinite alternate}
+    .home-nameplate{text-align:center;position:relative;z-index:2;margin-bottom:18px}
+    .home-name{display:block;font:600 clamp(3rem,7vw,5.8rem)/.9 'Cormorant Garamond',Georgia,serif;letter-spacing:-.055em;color:#f6f2ff;text-shadow:0 0 34px rgba(149,176,255,.14)}
+    .home-role{display:block;margin-top:13px;font:500 .68rem var(--font-body);letter-spacing:.28em;color:#c3c9e3}
+    .desk-scene{width:min(100%,1040px);height:clamp(390px,51vw,560px);position:relative;display:grid;place-items:center;perspective:1200px;isolation:isolate}
+    .desk-halo{position:absolute;width:70%;height:78%;border-radius:50%;background:radial-gradient(ellipse,rgba(88,139,239,.18),rgba(211,117,190,.08) 48%,transparent 72%);filter:blur(32px);animation:halo-breathe 9s ease-in-out infinite alternate}
+    .desk-back-panel{position:absolute;width:76%;height:72%;top:6%;left:12%;border:1px solid rgba(190,205,255,.12);border-radius:18px;background:linear-gradient(145deg,rgba(25,31,53,.35),rgba(12,14,25,.15));box-shadow:inset 0 1px rgba(255,255,255,.05),0 0 55px rgba(92,135,229,.07);transform:rotateX(2deg)}
+    .desk-side-panel{position:absolute;left:12%;top:15%;height:57%;width:14%;border-left:1px solid rgba(172,192,255,.12);border-right:1px solid rgba(172,192,255,.08);background:repeating-linear-gradient(90deg,rgba(170,194,255,.055) 0 1px,transparent 1px 19px);opacity:.65;transform:skewY(-3deg)}
+    .desk-platform{position:absolute;bottom:5%;width:91%;height:22%;border:1px solid rgba(193,204,241,.18);border-radius:50%;background:radial-gradient(ellipse at 50% 15%,rgba(78,102,157,.32),rgba(15,17,30,.92) 70%);box-shadow:0 22px 38px rgba(0,0,0,.42),inset 0 2px 1px rgba(255,255,255,.08);transform:rotateX(58deg)}
+    .laptop-wrap{position:absolute;z-index:3;top:19%;left:50%;width:min(48%,470px);height:58%;transform:translateX(-50%) rotateX(1deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.42));animation:laptop-hover 7s ease-in-out infinite}
+    .laptop-screen{position:absolute;left:9%;top:0;width:82%;height:82%;padding:9px;border:2px solid rgba(174,195,255,.54);border-bottom:5px solid rgba(128,151,208,.48);border-radius:16px 16px 8px 8px;background:linear-gradient(145deg,#222a43,#090c17);transform:perspective(800px) rotateX(-3deg);box-shadow:0 0 34px rgba(94,143,240,.15),inset 0 1px rgba(255,255,255,.16)}
+    .laptop-screen-glass{height:100%;position:relative;overflow:hidden;border-radius:7px;background:radial-gradient(ellipse at 15% 12%,rgba(100,156,255,.24),transparent 52%),radial-gradient(ellipse at 90% 85%,rgba(218,126,191,.2),transparent 55%),linear-gradient(145deg,#121a2e,#0a0d19);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(18px,3vw,38px)}
+    .laptop-screen-glass::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(202,216,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(202,216,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(130deg,#000,transparent 78%)}
+    .screen-kicker,.screen-caption{position:relative;z-index:1;font-size:clamp(.45rem,.8vw,.62rem);letter-spacing:.2em;color:#a9c6ff}
+    .laptop-screen-glass strong{position:relative;z-index:1;margin:12px 0;font:600 clamp(1.8rem,4.5vw,3.7rem)/.94 'Cormorant Garamond',Georgia,serif;color:#f5f4ff;letter-spacing:-.04em}
+    .laptop-screen-glass strong em{font-style:normal;background:linear-gradient(100deg,#f0a4d2,#a8c9ff 72%);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .screen-caption{color:#a8a6bb;font-size:clamp(.42rem,.65vw,.55rem)}
+    .screen-orbit{position:absolute;border:1px solid rgba(153,187,255,.17);border-radius:50%;width:46%;aspect-ratio:1;right:-9%;top:7%;box-shadow:0 0 35px rgba(103,149,255,.08)}
+    .screen-orbit-two{width:30%;right:0;top:22%;border-color:rgba(236,158,213,.18)}
+    .laptop-base{position:absolute;left:0;right:0;bottom:4%;height:14%;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);border-radius:0 0 14px 14px;background:linear-gradient(180deg,#9ba9c8,#343d59 45%,#171d30);box-shadow:0 12px 20px rgba(0,0,0,.35)}
+    .laptop-base span{position:absolute;left:40%;top:10%;width:20%;height:20%;border-radius:0 0 8px 8px;background:rgba(15,19,32,.45)}
+    .desk-object{position:absolute;z-index:4}
+    .desk-cup{right:17%;bottom:18%;width:clamp(48px,7vw,76px);height:clamp(70px,9vw,102px);border-radius:9px 9px 22px 22px;background:linear-gradient(100deg,#4a3454,#bd79a9 48%,#392b4d);box-shadow:inset 5px 0 8px rgba(255,255,255,.12),0 16px 24px rgba(0,0,0,.32);transform:rotate(4deg)}
+    .desk-cup::before{content:"";position:absolute;top:-7px;left:0;width:100%;height:15px;border-radius:50%;background:linear-gradient(90deg,#8c6a9a,#e4b6d4,#71537d);border:1px solid rgba(255,255,255,.18)}
+    .desk-cup span{position:absolute;right:-22px;top:20px;width:28px;height:45px;border:7px solid #8d6c9e;border-left:0;border-radius:0 20px 20px 0}
+    .desk-orb{left:17%;bottom:21%;width:clamp(65px,9vw,100px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,#f7eaff,#b2a0d9 18%,#485b8b 48%,#161a31 75%);box-shadow:0 0 35px rgba(128,157,255,.18),inset -10px -12px 24px rgba(0,0,0,.42)}
+    .desk-orb i{position:absolute;inset:17%;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+    .desk-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#d6e5ff;box-shadow:0 0 14px 4px rgba(139,181,255,.55);animation:spark-drift 7s ease-in-out infinite alternate}
+    .spark-a{top:16%;left:23%}.spark-b{top:23%;right:21%;animation-delay:-3s;background:#f2b7df}.spark-c{bottom:27%;left:32%;animation-delay:-5s}
+    .home-caption{margin-top:-3px;text-align:center;color:#aaa8bb;font-size:.92rem;letter-spacing:.035em}
+    .home-scroll{margin-top:25px;color:#aaa8bd;text-decoration:none;font-size:.62rem;letter-spacing:.2em;display:flex;gap:12px;align-items:center}
+    .home-scroll span{color:#e7a0ce;font-size:1rem}
+    .projects-drawer{position:fixed;z-index:990;top:96px;left:3%;width:94%;max-height:min(74vh,720px);overflow:auto;padding:24px clamp(18px,3vw,38px) 30px;border:1px solid rgba(190,200,240,.17);border-radius:26px;background:rgba(9,10,19,.94);box-shadow:0 35px 90px rgba(0,0,0,.56),0 0 55px rgba(103,147,239,.1);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);transform-origin:top center;animation:drawer-open .38s cubic-bezier(.2,.8,.2,1)}
+    .projects-drawer[hidden]{display:none}
+    .drawer-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .drawer-kicker{font-size:.68rem;letter-spacing:.2em;color:#a9c6ff}
+    .drawer-close{border:1px solid rgba(210,220,255,.16);background:rgba(255,255,255,.04);color:#f4efff;width:34px;height:34px;border-radius:50%;font-size:1.25rem;cursor:pointer}
+    .drawer-project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .drawer-project{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:13px;align-items:center;padding:18px 16px;border:1px solid rgba(190,200,240,.11);border-radius:16px;background:linear-gradient(130deg,rgba(33,39,62,.58),rgba(15,16,28,.65));transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+    .drawer-project:hover{transform:translateY(-3px);border-color:rgba(148,187,255,.36);box-shadow:0 12px 28px rgba(69,103,177,.12)}
+    .drawer-project-no{font:500 .75rem var(--font-heading);color:#e5a5d2}
+    .drawer-project-type{font-size:.58rem;letter-spacing:.16em;color:#9ebfff}
+    .drawer-project-copy h3{font:600 1rem/1.3 var(--font-heading);color:#f4f2fb;margin:4px 0}
+    .drawer-project-copy p{font-size:.77rem;line-height:1.55;color:#aaa8b8}
+    .drawer-view{white-space:nowrap;align-self:center;color:#d9e5ff;text-decoration:none;font-size:.75rem;padding:9px 12px;border:1px solid rgba(158,190,255,.25);border-radius:999px;transition:all .3s ease}
+    .drawer-view:hover{color:#fff;border-color:#e9a3d0;box-shadow:0 0 20px rgba(222,130,190,.16)}
+    .drawer-view span{color:#e9a3d0;margin-left:4px}
+    .mason-about{padding-top:115px;padding-bottom:90px;min-height:auto}
+    .about-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(300px,1.1fr);gap:clamp(30px,6vw,90px);align-items:center;padding:clamp(24px,4vw,48px);border:1px solid rgba(192,203,242,.14);border-radius:28px;background:linear-gradient(135deg,rgba(23,25,42,.78),rgba(11,12,22,.78));box-shadow:0 25px 75px rgba(0,0,0,.24);backdrop-filter:blur(18px)}
+    .about-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;color:#a9c6ff;font-size:.78rem;letter-spacing:.18em}
+    .about-card-top a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(210,220,255,.15);color:#f5f2ff;text-decoration:none;font-weight:700;letter-spacing:0}
+    .about-copy h2{font:600 clamp(2.5rem,4vw,3.6rem)/1 'Cormorant Garamond',Georgia,serif;color:#f5f2ff;margin-bottom:24px}
+    .about-copy p{font-size:clamp(.9rem,1.2vw,1rem);line-height:1.8;color:#b7b4c4;margin-bottom:17px}
+    .about-facts{display:grid;gap:13px;margin:27px 0}
+    .about-facts span{display:flex;flex-direction:column;gap:3px;color:#e9e6f3;font-size:.87rem}
+    .about-facts small{font-size:.58rem;letter-spacing:.17em;color:#a9c6ff}
+    .about-contact{display:inline-flex;gap:12px;align-items:center;color:#f0b1d9;text-decoration:none;border-bottom:1px solid rgba(240,177,217,.45);padding-bottom:5px;font-size:.88rem}
+    .about-photo-wrap{position:relative;min-height:410px;display:grid;place-items:center}
+    .about-photo-orbit{position:absolute;width:min(88%,430px);aspect-ratio:1;border:1px solid rgba(153,188,255,.28);border-radius:50%;box-shadow:0 0 50px rgba(97,146,255,.12),inset 0 0 48px rgba(222,139,199,.08);animation:orbit-breathe 8s ease-in-out infinite alternate}
+    .about-photo-frame{position:relative;width:min(70%,330px);aspect-ratio:1;border-radius:50%;padding:8px;background:linear-gradient(135deg,#9fc6ff,#e9a5d2,#79d9ed);box-shadow:0 0 35px rgba(113,161,255,.2),0 0 50px rgba(226,135,194,.12)}
+    .about-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid #111321;background:#171a2b}
+    .photo-caption{position:absolute;bottom:7%;font-size:.59rem;letter-spacing:.2em;color:#a9a8bc}
+    @keyframes home-aurora{from{transform:translate3d(-1.2%,0,0) scale(1)}to{transform:translate3d(1.2%,-1%,0) scale(1.04)}}
+    @keyframes halo-breathe{from{opacity:.65;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+    @keyframes laptop-hover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+    @keyframes orbit-breathe{from{transform:scale(.97);opacity:.65}to{transform:scale(1.035);opacity:1}}
+    @keyframes drawer-open{from{opacity:0;transform:translateY(-14px) scaleY(.96)}to{opacity:1;transform:translateY(0) scaleY(1)}}
+    body:not(.intro-screen)::before{content:"";position:fixed;z-index:-2;inset:-15%;pointer-events:none;background:radial-gradient(ellipse at 18% 32%,rgba(77,128,218,.08),transparent 32%),radial-gradient(ellipse at 78% 56%,rgba(199,104,172,.065),transparent 34%);filter:blur(38px);animation:home-aurora 24s ease-in-out infinite alternate}
+    @media(max-width:760px){.navbar.mason-nav{top:10px;left:3%;width:94%;height:58px;padding:0 10px 0 16px}.mason-nav .nav-links{position:static;transform:none;gap:0}.mason-nav .nav-link{padding:9px 10px;font-size:.8rem}.nav-resume{display:none}.nav-mail{width:36px;height:36px}.mason-home{padding-top:105px}.desk-scene{height:390px}.laptop-wrap{width:68%;height:54%;top:21%}.desk-cup{right:9%;bottom:16%}.desk-orb{left:8%;bottom:19%}.drawer-project-list{grid-template-columns:1fr}.projects-drawer{top:78px;max-height:78vh;padding:18px}.drawer-project{grid-template-columns:26px minmax(0,1fr);}.drawer-view{grid-column:2;justify-self:start}.about-card{grid-template-columns:1fr;gap:20px}.about-photo-wrap{min-height:330px;grid-row:1}.about-photo-frame{width:min(62%,260px)}.photo-caption{bottom:0}}
+    @media(max-width:420px){.mason-nav .nav-brand{font-size:1.05rem}.mason-nav .nav-link{padding:8px 7px;font-size:.75rem}.home-role{font-size:.55rem;letter-spacing:.18em}.desk-scene{height:340px}.laptop-wrap{width:76%;height:49%}.desk-platform{width:100%}.desk-cup{right:4%}.desk-orb{left:4%}}
+    @media(prefers-reduced-motion:reduce){.mason-home::before,.desk-halo,.laptop-wrap,.desk-spark,.about-photo-orbit,body:not(.intro-screen)::before{animation:none!important}.projects-drawer{animation:none}}
+
     </style>
 </head>
 <body class="intro-screen">
@@ -2284,286 +2371,114 @@
     <div class="subtle-grid"></div>
   </div>
 
-  <!-- Navbar -->
-  <nav class="navbar">
+  <!-- Navigation -->
+  <nav class="navbar mason-nav" aria-label="Main navigation">
     <a href="#home" class="nav-brand">RIYA<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="#home" class="nav-link">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#exploring" class="nav-link">Exploring</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
+    <div class="nav-links">
+      <button class="nav-link nav-project-toggle" id="projects-toggle" type="button" aria-expanded="false" aria-controls="projects-drawer">Projects <span class="nav-chevron">⌄</span></button>
+      <a href="#about" class="nav-link">About</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">RESUME</a>
+      <a class="nav-mail" href="mailto:riya.singh240206@gmail.com" aria-label="Email Riya">✉</a>
+    </div>
   </nav>
 
-  <!-- 01: HERO SECTION -->
-  <section id="home" class="section-container">
-    <div class="hero-grid">
-      
-      <div class="hero-content">
-        <!-- Enlarged Profile Photo -->
-        <div class="hero-profile">
-          <img src="profile.jpeg" alt="Riya" class="profile-img-large" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80'" />
-          <div class="status-badge">
-            <span class="status-dot"></span> Available
+  <section class="projects-drawer" id="projects-drawer" aria-label="Selected projects" hidden>
+    <div class="drawer-heading">
+      <span class="drawer-kicker">A FEW THINGS I'VE BEEN BUILDING</span>
+      <button type="button" class="drawer-close" id="projects-close" aria-label="Close projects">×</button>
+    </div>
+    <div class="drawer-project-list" id="drawer-project-list"><article class="drawer-project">
+  <span class="drawer-project-no">01</span>
+  <div class="drawer-project-copy"><span class="drawer-project-type">DATA & ANALYTICS</span><h3>Seasonal Agriculture Performance Analysis</h3><p>Analysing agricultural performance across seasons, crops, and key production indicators to uncover patterns and support data-driven insights.</p></div>
+  <a class="drawer-view" href="https://github.com/ri-ya24/seasonal-agriculture-performance-analysis" target="_blank" rel="noopener noreferrer">View Work <span>↗</span></a>
+</article>
+<article class="drawer-project">
+  <span class="drawer-project-no">02</span>
+  <div class="drawer-project-copy"><span class="drawer-project-type">DATA & ANALYTICS</span><h3>Retail Sales Intelligence</h3><p>Turning retail data into actionable sales and profitability insights using exploratory data analysis.</p></div>
+  <a class="drawer-view" href="https://github.com/ri-ya24/retail-sales-eda" target="_blank" rel="noopener noreferrer">View Work <span>↗</span></a>
+</article>
+<article class="drawer-project">
+  <span class="drawer-project-no">03</span>
+  <div class="drawer-project-copy"><span class="drawer-project-type">DATA & ANALYTICS</span><h3>MediFlow Pharmacy Analytics</h3><p>Analysing pharmaceutical demand and inventory performance to uncover stockout and inventory risks.</p></div>
+  <a class="drawer-view" href="https://github.com/ri-ya24/mediflow-pharmacy-analytics" target="_blank" rel="noopener noreferrer">View Work <span>↗</span></a>
+</article>
+<article class="drawer-project">
+  <span class="drawer-project-no">04</span>
+  <div class="drawer-project-copy"><span class="drawer-project-type">DATA & ANALYTICS</span><h3>NYC Airbnb Market Analysis</h3><p>Exploring 100K+ Airbnb listings to understand neighbourhood, pricing, availability and market patterns.</p></div>
+  <a class="drawer-view" href="https://github.com/ri-ya24/Airbnb_Hotel_Booking_Analysis" target="_blank" rel="noopener noreferrer">View Work <span>↗</span></a>
+</article>
+<article class="drawer-project">
+  <span class="drawer-project-no">05</span>
+  <div class="drawer-project-copy"><span class="drawer-project-type">DATA & ANALYTICS</span><h3>Advanced SQL Customer Sales Intelligence</h3><p>Leveraging complex SQL queries and window functions to extract customer behaviour patterns, sales trends, and business KPIs.</p></div>
+  <a class="drawer-view" href="https://github.com/ri-ya24/Advanced-SQL-Customer-Sales-Intelligence" target="_blank" rel="noopener noreferrer">View Work <span>↗</span></a>
+</article>
+<article class="drawer-project">
+  <span class="drawer-project-no">06</span>
+  <div class="drawer-project-copy"><span class="drawer-project-type">APPLIED AI</span><h3>ClimatePulse</h3><p>An AI-powered climate impact platform combining historical weather data, live environmental indicators, climate projections, and machine learning to explore how climate patterns may affect everyday conditions.</p></div>
+  <a class="drawer-view" href="https://github.com/ri-ya24/ClimatePulse" target="_blank" rel="noopener noreferrer">View Work <span>↗</span></a>
+</article>
+<article class="drawer-project">
+  <span class="drawer-project-no">07</span>
+  <div class="drawer-project-copy"><span class="drawer-project-type">APPLIED AI</span><h3>CareerLens</h3><p>An AI-powered tech career market explorer that combines interactive job-market analytics with GenAI to uncover hiring patterns, skill demand, experience requirements, and salary trends.</p></div>
+  <a class="drawer-view" href="https://github.com/ri-ya24/CareerLens" target="_blank" rel="noopener noreferrer">View Work <span>↗</span></a>
+</article></div>
+  </section>
+
+  <!-- 01: HOME / MASON-INSPIRED WORKSPACE -->
+  <section id="home" class="mason-home">
+    <div class="home-nameplate">
+      <span class="home-name">Riya</span>
+      <span class="home-role">AI · DATA · BUSINESS ANALYTICS</span>
+    </div>
+    <div class="desk-scene" aria-label="A softly illuminated digital workspace">
+      <div class="desk-halo"></div>
+      <div class="desk-back-panel"></div>
+      <div class="desk-side-panel"></div>
+      <div class="desk-platform"></div>
+      <div class="laptop-wrap">
+        <div class="laptop-screen">
+          <div class="laptop-screen-glass">
+            <span class="screen-kicker">WELCOME TO MY PORTFOLIO</span>
+            <strong>Ideas into<br/><em>insight.</em></strong>
+            <span class="screen-caption">A LITTLE SPACE FOR WHAT I BUILD</span>
+            <div class="screen-orbit screen-orbit-one"></div><div class="screen-orbit screen-orbit-two"></div>
           </div>
         </div>
-
-        <div class="eyebrow-label">AI · DATA · BUSINESS</div>
-        
-        <h1 class="hero-heading reveal-up">
-          Turning <span class="text-blue">data</span> into<br/>
-          insights, ideas & <span class="text-pink">impact</span>.
-        </h1>
-        
-        <div class="identity-tag reveal-up" style="transition-delay: 0.1s">
-          AI & Data | Business Analytics
-        </div>
-        
-        <p class="hero-description reveal-up" style="transition-delay: 0.2s">
-          I’m a BCA student exploring the intersection of data, AI, and business — building projects that turn raw information into meaningful insights.
-        </p>
-        
-        <div class="btn-group reveal-up" style="transition-delay: 0.3s">
-          <a href="#projects" class="btn btn-primary">View My Work <span>→</span></a>
-          <a href="#contact" class="btn btn-secondary">Let's Connect <span>↗</span></a>
-        </div>
-        
-        <a href="#about" class="scroll-indicator reveal-up" style="transition-delay: 0.5s">
-          SCROLL TO EXPLORE ↓
-        </a>
+        <div class="laptop-base"><span></span></div>
       </div>
-
-      <!-- Right Visual -->
-      <div class="visual-card reveal-up">
-        <!-- SVG Graphic -->
-        <svg width="60%" height="60%" viewBox="0 0 200 200" fill="none">
-          <path d="M40 100 L100 40 L160 100 L100 160 Z" stroke="#3979B8" stroke-width="1.2" stroke-dasharray="3 3"/>
-          <path d="M60 100 L100 60 L140 100 L100 140 Z" stroke="#D96C9A" stroke-width="1.5"/>
-          <circle cx="100" cy="40" r="4" fill="#3979B8" />
-          <circle cx="160" cy="100" r="4" fill="#D96C9A" />
-          <circle cx="100" cy="160" r="4" fill="#3979B8" />
-          <circle cx="40" cy="100" r="4" fill="#D96C9A" />
-          <circle cx="100" cy="100" r="6" fill="#17171A" />
-        </svg>
-      </div>
-      
+      <div class="desk-object desk-cup"><span></span></div>
+      <div class="desk-object desk-orb"><i></i></div>
+      <div class="desk-spark spark-a"></div><div class="desk-spark spark-b"></div><div class="desk-spark spark-c"></div>
     </div>
+    <p class="home-caption">Curious by nature. Building with data, exploring with AI.</p>
+    <a href="#about" class="home-scroll">SCROLL TO EXPLORE <span>↓</span></a>
   </section>
 
   <!-- 02: ABOUT SECTION -->
-  <section id="about" class="about-section">
-    
-    <!-- Top Editorial Layout -->
-    <div class="about-grid">
-      <!-- Left Heading -->
-      <div class="about-left">
-        <h2 class="about-heading">
-          <span class="human reveal-up">THE HUMAN</span>
-          <span class="data reveal-up" style="transition-delay: 0.1s">
-            BEHIND THE DATA <span class="data-line"></span>
-          </span>
-        </h2>
+  <section id="about" class="about-section mason-about">
+    <div class="about-card">
+      <div class="about-copy">
+        <div class="about-card-top"><span>ABOUT</span><a href="https://www.linkedin.com/in/riya-singh-1696b7363/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></div>
+        <h2>Hello!</h2>
+        <p>I'm Riya, a BCA student at the University of Lucknow, exploring the intersection of Data Analytics, Business Intelligence and Applied AI.</p>
+        <p>I enjoy working with data, understanding real-world problems and building practical projects that turn ideas into useful insights. I'm also developing my research interests through hands-on learning.</p>
+        <div class="about-facts">
+          <span><small>EDUCATION</small>BCA · University of Lucknow</span>
+          <span><small>AREAS I EXPLORE</small>Data · BI · Applied AI</span>
+        </div>
+        <a class="about-contact" href="mailto:riya.singh240206@gmail.com">Reach me <span>↗</span></a>
       </div>
-      
-      <!-- Right Text Content -->
-      <div class="about-right">
-        <h3 class="about-subheading reveal-up">A Little More About Me</h3>
-        <p class="about-text reveal-up" style="transition-delay: 0.1s">
-          Beyond the datasets and code editors, I’m someone who is endlessly fascinated by how things work. Being a BCA student, I realized early on that I didn't just want to write code — I wanted to solve problems and tell stories. 
-        </p>
-        <p class="about-text reveal-up" style="transition-delay: 0.2s">
-          For me, data isn’t just numbers on a screen. It’s human behavior, business logic, and untapped potential waiting to be uncovered. Whether it's analyzing retail sales or exploring Generative AI, my goal is always to bridge the gap between technical complexity and real-world value.
-        </p>
-        <p class="about-text reveal-up" style="transition-delay: 0.3s">
-          When I'm not running SQL queries or building dashboards, you'll probably find me exploring new tech tools, reading up on business strategies, or just enjoying a good cup of coffee.
-        </p>
+      <div class="about-photo-wrap">
+        <div class="about-photo-orbit"></div>
+        <div class="about-photo-frame"><img src="profile.jpeg" alt="Riya's portrait" class="about-photo" /></div>
+        <span class="photo-caption">A WORK IN PROGRESS, ALWAYS.</span>
       </div>
     </div>
-
-    <!-- Little Things Grid -->
-    <div class="little-things-title reveal-up">✦ Little Things About Me</div>
-    
-    <div class="tiles-grid">
-      <div class="tile reveal-up" style="transition-delay: 0.1s">
-        <div class="tile-icon">☕</div>
-        <div class="tile-label">Current Fuel</div>
-        <div class="tile-text">Coffee + curiosity</div>
-      </div>
-      
-      <div class="tile reveal-up" style="transition-delay: 0.2s">
-        <div class="tile-icon">🎧</div>
-        <div class="tile-label">Vibe Check</div>
-        <div class="tile-text">Podcasts & Lo-Fi</div>
-      </div>
-      
-      <div class="tile reveal-up" style="transition-delay: 0.3s">
-        <div class="tile-icon">✈️</div>
-        <div class="tile-label">Escape</div>
-        <div class="tile-text">Travelling & exploring</div>
-      </div>
-      
-      <div class="tile reveal-up" style="transition-delay: 0.4s">
-        <div class="tile-label">🌱 Growth</div>
-        <div class="tile-text">Always learning</div>
-      </div>
-      
-      <div class="tile reveal-up" style="transition-delay: 0.5s">
-        <div class="tile-icon">🌎</div>
-        <div class="tile-label">Perspective</div>
-        <div class="tile-text">The bigger picture</div>
-      </div>
-      
-      <div class="tile reveal-up" style="transition-delay: 0.6s">
-        <div class="tile-icon">✨</div>
-        <div class="tile-label">Mindset</div>
-        <div class="tile-text">Stay curious</div>
-      </div>
-    </div>
-
-    <!-- Ending Statement -->
-    <div class="ending-statement">
-      <span class="statement-line statement-1">Still learning.</span>
-      <span class="statement-line statement-2">Still exploring.</span>
-      <span class="statement-line statement-3">Still becoming. <span>✈️</span></span>
-    </div>
-
   </section>
 
-  <!-- JS for Scroll Animations -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-
-      // Butterfly entrance: touch/click to reveal the existing portfolio.
-      const intro = document.getElementById('butterfly-intro');
-      const butterflyButton = document.getElementById('butterfly-trigger');
-      if (intro && butterflyButton) {
-        const moveButterfly = (event) => {
-          const rect = intro.getBoundingClientRect();
-          const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
-          const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
-          intro.style.setProperty('--pointer-x', (dx * 28).toFixed(1) + 'px');
-          intro.style.setProperty('--pointer-y', (dy * 22).toFixed(1) + 'px');
-          butterflyButton.style.setProperty('--pointer-x', (dx * 12).toFixed(1) + 'px');
-          butterflyButton.style.setProperty('--pointer-y', (dy * 10).toFixed(1) + 'px');
-          const wingRect = butterflyButton.getBoundingClientRect();
-          const touchX = Math.max(0, Math.min(100, ((event.clientX - wingRect.left) / wingRect.width) * 100));
-          const touchY = Math.max(0, Math.min(100, ((event.clientY - wingRect.top) / wingRect.height) * 100));
-          butterflyButton.style.setProperty('--touch-x', touchX.toFixed(1) + '%');
-          butterflyButton.style.setProperty('--touch-y', touchY.toFixed(1) + '%');
-        };
-        intro.addEventListener('pointermove', moveButterfly, { passive: true });
-        intro.addEventListener('pointerleave', () => {
-          intro.style.setProperty('--pointer-x', '0px');
-          intro.style.setProperty('--pointer-y', '0px');
-          butterflyButton.style.setProperty('--pointer-x', '0px');
-          butterflyButton.style.setProperty('--pointer-y', '0px');
-        });
-        butterflyButton.addEventListener('pointerdown', () => {
-          butterflyButton.classList.add('is-touched');
-        }, { passive: true });
-        ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => {
-          butterflyButton.addEventListener(type, () => {
-            window.setTimeout(() => butterflyButton.classList.remove('is-touched'), 620);
-          }, { passive: true });
-        });
-        butterflyButton.addEventListener('click', () => {
-          intro.classList.add('is-entering');
-          window.setTimeout(() => {
-            document.body.classList.remove('intro-screen');
-            const home = document.getElementById('home');
-            if (home) home.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 420);
-        });
-      }
-
-      // General Reveal Up Elements
-      const revealElements = document.querySelectorAll('.reveal-up');
-      
-      // Ending Statement Lines
-      const statementLines = document.querySelectorAll('.statement-line');
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.15 }); // Triggers when 15% of element is visible
-
-      revealElements.forEach(el => observer.observe(el));
-
-      // Separate observer for ending statement for beautiful staggered effect
-      const statementObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            statementLines.forEach((line, index) => {
-              setTimeout(() => {
-                line.classList.add('visible');
-              }, index * 300); // 300ms gap between each line
-            });
-          }
-        });
-      }, { threshold: 0.5 });
-      
-      if(statementLines.length > 0) {
-        statementObserver.observe(document.querySelector('.ending-statement'));
-      }
-
-      // Featured work: category filters + previous/next navigation.
-      const workSlides = Array.from(document.querySelectorAll('.work-slide'));
-      const workFilters = Array.from(document.querySelectorAll('.work-filter'));
-      const workCount = document.getElementById('work-count');
-      const workType = document.getElementById('work-type');
-      const visualKicker = document.getElementById('work-visual-kicker');
-      const visualTitle = document.getElementById('work-visual-title');
-      const visualSubtitle = document.getElementById('work-visual-subtitle');
-      const progressFill = document.getElementById('work-progress-fill');
-      let workCategory = 'data';
-      let workIndex = 0;
-      const visibleWork = () => workSlides.filter(slide => slide.dataset.category === workCategory);
-      const showWork = () => {
-        const items = visibleWork();
-        if (!items.length) return;
-        workSlides.forEach(slide => { slide.hidden = true; });
-        const active = items[workIndex];
-        active.hidden = false;
-        const total = items.length;
-        const number = String(workIndex + 1).padStart(2,'0');
-        workCount.textContent = number + ' / ' + String(total).padStart(2,'0');
-        workType.textContent = workCategory === 'data' ? 'DATA & BUSINESS' : 'AI / GEN AI';
-        visualKicker.textContent = active.dataset.kicker;
-        visualTitle.innerHTML = active.dataset.visual;
-        visualSubtitle.textContent = active.dataset.subtitle;
-        progressFill.style.width = ((workIndex + 1) / total * 100) + '%';
-      };
-      workFilters.forEach(button => button.addEventListener('click', () => {
-        workFilters.forEach(item => item.classList.toggle('active', item === button));
-        workCategory = button.dataset.workFilter;
-        workIndex = 0;
-        showWork();
-      }));
-      document.getElementById('work-prev')?.addEventListener('click', () => {
-        const total = visibleWork().length;
-        workIndex = (workIndex - 1 + total) % total;
-        showWork();
-      });
-      document.getElementById('work-next')?.addEventListener('click', () => {
-        const total = visibleWork().length;
-        workIndex = (workIndex + 1) % total;
-        showWork();
-      });
-      showWork();
-
-    });
-  </script>
-
-</body>
-</html>
-<!-- 03: CURRENTLY EXPLORING SECTION -->
-
-  <!-- 04: SKILLS SECTION -->
+<!-- 04: SKILLS SECTION -->
   <section id="skills" class="skills-section">
     
     <div class="skills-bg-pattern"></div>
@@ -2572,7 +2487,7 @@
     <!-- Header -->
     <div class="skills-header reveal-up">
       <div class="exploring-label">
-        <span class="label-num">03 /</span> <span class="label-text">SKILLS & TECH STACK</span>
+        <span class="label-num">03 /</span> <span class="label-text">TOOLS I WORK WITH</span>
       </div>
       <h2 class="skills-heading">Tools I work with.</h2>
       <p class="skills-desc">
@@ -2660,88 +2575,10 @@
   </section>
   <!-- 05: PROJECTS SECTION -->
   
-  <section id="projects" class="work-section">
-    <div class="work-kicker reveal-up">Selected work / 04</div>
-    <h2 class="work-heading reveal-up">A closer look at <span>what I build.</span></h2>
-    <p class="work-intro reveal-up">A selection of data analytics and applied AI projects — each built to explore a real problem, work with information, and turn it into something useful.</p>
-
-    <div class="work-filters reveal-up" role="group" aria-label="Filter projects">
-      <button class="work-filter active" type="button" data-work-filter="data">DATA & BUSINESS</button>
-      <button class="work-filter" type="button" data-work-filter="ai">AI / GEN AI</button>
-    </div>
-
-    <div class="work-showcase reveal-up">
-      <div class="work-visual" aria-label="Abstract project cover artwork">
-        <div class="visual-mark">
-          <small id="work-visual-kicker">DATA / ANALYTICS</small>
-          <strong id="work-visual-title">Patterns<br/>into insight.</strong>
-          <em id="work-visual-subtitle">EXPLORE THE SIGNAL</em>
-        </div>
-        <div class="visual-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-
-      <div class="work-details">
-        <div class="work-meta"><span class="work-count" id="work-count">01 / 05</span><span class="work-type" id="work-type">DATA & BUSINESS</span></div>
-        <div id="work-slides">
-          <article class="work-slide" data-category="data" data-title="Seasonal Agriculture Performance Analysis" data-kicker="DATA / ANALYTICS" data-visual="Seasonal<br/>patterns." data-subtitle="AGRICULTURE PERFORMANCE">
-            <h3 class="work-title">Seasonal Agriculture Performance Analysis</h3>
-            <p class="work-description">Analysing agricultural performance across seasons, crops, and key production indicators to uncover patterns and support data-driven insights.</p>
-            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Pandas</span><span class="work-tag">EDA</span><span class="work-tag">Data Analysis</span></div>
-            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/seasonal-agriculture-performance-analysis" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
-          </article>
-          <article class="work-slide" data-category="data" data-title="Retail Sales Intelligence" data-kicker="BUSINESS / INTELLIGENCE" data-visual="Sales<br/>signals." data-subtitle="RETAIL PERFORMANCE">
-            <h3 class="work-title">Retail Sales Intelligence</h3>
-            <p class="work-description">Turning retail data into actionable sales and profitability insights using exploratory data analysis.</p>
-            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Pandas</span><span class="work-tag">Power BI</span><span class="work-tag">EDA</span></div>
-            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/retail-sales-eda" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
-          </article>
-          <article class="work-slide" data-category="data" data-title="MediFlow Pharmacy Analytics" data-kicker="DATA / OPERATIONS" data-visual="Smarter<br/>inventory." data-subtitle="PHARMACY ANALYTICS">
-            <h3 class="work-title">MediFlow Pharmacy Analytics</h3>
-            <p class="work-description">Analysing pharmaceutical demand and inventory performance to uncover stockout and inventory risks.</p>
-            <div class="work-tags"><span class="work-tag">Excel</span><span class="work-tag">XLOOKUP</span><span class="work-tag">Pivot Tables</span><span class="work-tag">Analytics</span></div>
-            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/mediflow-pharmacy-analytics" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
-          </article>
-          <article class="work-slide" data-category="data" data-title="NYC Airbnb Market Analysis" data-kicker="DATA / MARKET ANALYSIS" data-visual="Market<br/>patterns." data-subtitle="AIRBNB LISTING INSIGHTS">
-            <h3 class="work-title">NYC Airbnb Market Analysis</h3>
-            <p class="work-description">Exploring 100K+ Airbnb listings to understand neighbourhood, pricing, availability and market patterns.</p>
-            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Pandas</span><span class="work-tag">Matplotlib</span><span class="work-tag">Seaborn</span></div>
-            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/Airbnb_Hotel_Booking_Analysis" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
-          </article>
-          <article class="work-slide" data-category="data" data-title="Advanced SQL Customer Sales Intelligence" data-kicker="SQL / BUSINESS ANALYTICS" data-visual="Customer<br/>intelligence." data-subtitle="SALES & CUSTOMER KPIs">
-            <h3 class="work-title">Advanced SQL Customer Sales Intelligence</h3>
-            <p class="work-description">Leveraging complex SQL queries and window functions to extract customer behaviour patterns, sales trends, and business KPIs.</p>
-            <div class="work-tags"><span class="work-tag">SQL</span><span class="work-tag">Data Analysis</span><span class="work-tag">Customer Intelligence</span><span class="work-tag">KPIs</span></div>
-            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/Advanced-SQL-Customer-Sales-Intelligence" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
-          </article>
-          <article class="work-slide" data-category="ai" data-title="ClimatePulse" data-kicker="APPLIED AI / CLIMATE" data-visual="Climate<br/>signals." data-subtitle="ENVIRONMENTAL INTELLIGENCE" hidden>
-            <h3 class="work-title">ClimatePulse</h3>
-            <p class="work-description">An AI-powered climate impact platform combining historical weather data, live environmental indicators, climate projections, and machine learning to explore how climate patterns may affect everyday conditions.</p>
-            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Machine Learning</span><span class="work-tag">PostgreSQL</span><span class="work-tag">Streamlit</span><span class="work-tag">APIs</span></div>
-            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/ClimatePulse" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
-          </article>
-          <article class="work-slide" data-category="ai" data-title="CareerLens" data-kicker="AI / CAREER ANALYTICS" data-visual="Career<br/>signals." data-subtitle="TECH JOB MARKET EXPLORER" hidden>
-            <h3 class="work-title">CareerLens</h3>
-            <p class="work-description">An AI-powered tech career market explorer that combines interactive job-market analytics with GenAI to uncover hiring patterns, skill demand, experience requirements, and salary trends.</p>
-            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Pandas</span><span class="work-tag">Plotly</span><span class="work-tag">Streamlit</span><span class="work-tag">GenAI</span></div>
-            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/CareerLens" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <div class="work-navigation reveal-up">
-      <div class="work-progress" aria-hidden="true"><span id="work-progress-fill"></span></div>
-      <div class="work-nav-buttons">
-        <button class="work-nav" id="work-prev" type="button" aria-label="Previous project">←</button>
-        <button class="work-nav" id="work-next" type="button" aria-label="Next project">→</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="certifications" class="certifications-section">
+<section id="certifications" class="certifications-section">
     <div class="cert-cta-block reveal-up">
       <div class="cert-left">
-        <div class="cert-label">05 / Certifications</div>
+        <div class="cert-label">04 / Certifications</div>
         <h2 class="cert-heading">Certifications</h2>
         <p class="cert-subtext">
           Learning, building, and continuously expanding my toolkit.
@@ -2762,7 +2599,7 @@
     <div class="contact-glow"></div>
 
     <div class="contact-header reveal-up">
-      <div class="contact-label">06 / Contact</div>
+      <div class="contact-label">05 / Contact</div>
       <h2 class="contact-heading">Let's Connect</h2>
       <p class="contact-subheading">
         Have a project, opportunity, or idea worth discussing?<br />
@@ -2817,3 +2654,64 @@
       <a href="mailto:riya.singh240206@gmail.com">Email</a>
     </div>
   </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const intro = document.getElementById("butterfly-intro");
+      const butterflyButton = document.getElementById("butterfly-trigger");
+      if (intro && butterflyButton) {
+        intro.addEventListener("pointermove", event => {
+          if (event.pointerType === "touch") return;
+          const rect = intro.getBoundingClientRect();
+          const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
+          const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
+          intro.style.setProperty("--pointer-x", (dx * 18).toFixed(1) + "px");
+          intro.style.setProperty("--pointer-y", (dy * 14).toFixed(1) + "px");
+        }, {passive:true});
+        butterflyButton.addEventListener("click", () => {
+          intro.classList.add("is-entering");
+          window.setTimeout(() => {
+            document.body.classList.remove("intro-screen");
+            document.getElementById("home")?.scrollIntoView({behavior:"smooth",block:"start"});
+          }, 420);
+        });
+      }
+
+      const toggle = document.getElementById("projects-toggle");
+      const drawer = document.getElementById("projects-drawer");
+      const close = document.getElementById("projects-close");
+      const setDrawer = open => {
+        if (!toggle || !drawer) return;
+        drawer.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+      };
+      toggle?.addEventListener("click", () => setDrawer(drawer.hidden));
+      close?.addEventListener("click", () => setDrawer(false));
+      document.addEventListener("keydown", event => { if (event.key === "Escape") setDrawer(false); });
+      document.addEventListener("click", event => {
+        if (drawer && !drawer.hidden && !drawer.contains(event.target) && !toggle?.contains(event.target)) setDrawer(false);
+      });
+
+      const reveal = document.querySelectorAll(".reveal-up");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        }), {threshold:.12});
+        reveal.forEach(el => observer.observe(el));
+      } else reveal.forEach(el => el.classList.add("visible"));
+
+      const statementLines = document.querySelectorAll(".statement-line");
+      if (statementLines.length && "IntersectionObserver" in window) {
+        const statementObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            statementLines.forEach((line,index) => window.setTimeout(() => line.classList.add("visible"), index*250));
+            statementObserver.disconnect();
+          }
+        }), {threshold:.4});
+        const ending = document.querySelector(".ending-statement");
+        if (ending) statementObserver.observe(ending);
+      }
+    });
+  </script>
+</body>
+</html>
