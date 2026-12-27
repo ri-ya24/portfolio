@@ -2075,6 +2075,110 @@
       .skills-section .bento-box, .skills-section .skill-pill { transition: none; }
     }
 
+
+    
+    /* Certifications: butterfly-lit interactive glow, scoped only to this section */
+    .certifications-section .cert-cta-block {
+      isolation: isolate;
+      border: 1px solid rgba(157,190,255,.2);
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(120,169,255,.11), transparent 48%),
+        radial-gradient(ellipse at 94% 100%, rgba(231,139,204,.09), transparent 48%),
+        linear-gradient(145deg, rgba(20,23,38,.88), rgba(10,12,22,.82));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.07),
+        0 16px 42px rgba(0,0,0,.18),
+        0 0 22px rgba(112,158,255,.045);
+      transition: transform .5s cubic-bezier(.2,.75,.2,1), border-color .4s ease, box-shadow .45s ease, background .45s ease;
+    }
+    .certifications-section .cert-cta-block::before {
+      z-index: 1;
+      width: 3px;
+      opacity: .9;
+      box-shadow: 0 0 12px rgba(128,177,255,.45), 0 0 22px rgba(232,145,207,.2);
+    }
+    .certifications-section .cert-cta-block::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: .42;
+      background: linear-gradient(112deg, transparent 18%, rgba(148,190,255,.12) 42%, rgba(239,164,218,.13) 52%, transparent 72%);
+      transform: translateX(-115%);
+      transition: transform .9s ease, opacity .4s ease;
+    }
+    .certifications-section .cert-cta-block:hover,
+    .certifications-section .cert-cta-block:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(160,193,255,.42);
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(120,169,255,.17), transparent 52%),
+        radial-gradient(ellipse at 94% 100%, rgba(231,139,204,.14), transparent 52%),
+        linear-gradient(145deg, rgba(24,28,46,.95), rgba(12,14,26,.9));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.11),
+        0 20px 52px rgba(0,0,0,.24),
+        0 0 30px rgba(112,158,255,.13),
+        0 0 28px rgba(231,139,204,.08);
+    }
+    .certifications-section .cert-cta-block:hover::after,
+    .certifications-section .cert-cta-block:focus-within::after {
+      transform: translateX(115%);
+      opacity: .8;
+    }
+    .certifications-section .cert-left,
+    .certifications-section .cert-btn {
+      position: relative;
+      z-index: 2;
+    }
+    .certifications-section .cert-label {
+      color: #b9d0ff;
+      text-shadow: 0 0 14px rgba(116,166,255,.24);
+    }
+    .certifications-section .cert-heading {
+      color: #f3efff;
+      text-shadow: 0 0 22px rgba(151,174,255,.12);
+    }
+    .certifications-section .cert-subtext { color: #b9b8ca; }
+    .certifications-section .cert-btn {
+      overflow: hidden;
+      isolation: isolate;
+      color: #e7edff;
+      border-color: rgba(164,192,255,.28);
+      background: linear-gradient(145deg, rgba(83,121,194,.2), rgba(24,28,47,.78));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 5px 16px rgba(0,0,0,.16), 0 0 16px rgba(105,154,255,.06);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease, color .35s ease;
+    }
+    .certifications-section .cert-btn::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.2) 48%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform .65s ease;
+    }
+    .certifications-section .cert-btn:hover,
+    .certifications-section .cert-btn:focus-visible,
+    .certifications-section .cert-btn:active {
+      color: #fff;
+      border-color: rgba(174,203,255,.68);
+      background: linear-gradient(145deg, rgba(99,148,235,.34), rgba(48,35,65,.88));
+      box-shadow: 0 8px 24px rgba(75,119,214,.2), 0 0 24px rgba(115,166,255,.18), 0 0 22px rgba(235,139,203,.1), inset 0 1px 0 rgba(255,255,255,.22);
+      transform: translateY(-2px);
+    }
+    .certifications-section .cert-btn:hover::before,
+    .certifications-section .cert-btn:focus-visible::before,
+    .certifications-section .cert-btn:active::before { transform: translateX(120%); }
+    @media (prefers-reduced-motion: reduce) {
+      .certifications-section .cert-cta-block,
+      .certifications-section .cert-cta-block::after,
+      .certifications-section .cert-btn,
+      .certifications-section .cert-btn::before { transition: none; }
+    }
+
     </style>
 </head>
 <body class="intro-screen">
