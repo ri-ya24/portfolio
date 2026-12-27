@@ -1894,7 +1894,188 @@
     .cert-btn { color: var(--text-primary); }
     ::selection { background: rgba(138, 190, 255, 0.28); color: #fff; }
 
-  </style>
+  
+    /* Tech constellation: decorative 3D treatment for the existing skills only */
+    .skills-section {
+      isolation: isolate;
+      perspective: 1100px;
+    }
+    .skills-section::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 8% -5% 4%;
+      pointer-events: none;
+      opacity: .52;
+      background-image:
+        radial-gradient(circle at 9% 20%, rgba(143,190,255,.8) 0 1.4px, transparent 2.5px),
+        radial-gradient(circle at 27% 72%, rgba(235,157,218,.72) 0 1.5px, transparent 2.6px),
+        radial-gradient(circle at 48% 16%, rgba(159,211,255,.72) 0 1.4px, transparent 2.5px),
+        radial-gradient(circle at 69% 63%, rgba(238,159,215,.7) 0 1.5px, transparent 2.6px),
+        radial-gradient(circle at 91% 31%, rgba(149,194,255,.8) 0 1.4px, transparent 2.5px),
+        linear-gradient(27deg, transparent 18%, rgba(126,174,255,.13) 18.08%, transparent 18.2% 58%, rgba(225,145,207,.12) 58.08%, transparent 58.2%),
+        linear-gradient(151deg, transparent 31%, rgba(153,190,255,.12) 31.08%, transparent 31.2% 76%, rgba(226,147,207,.11) 76.08%, transparent 76.2%);
+      mask-image: radial-gradient(ellipse at center, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 18%, transparent 78%);
+      animation: constellation-drift 18s ease-in-out infinite alternate;
+    }
+    .skills-section::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(58vw, 680px);
+      aspect-ratio: 1;
+      top: 12%;
+      right: -18%;
+      pointer-events: none;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(102,159,255,.11) 0%, rgba(102,159,255,.045) 32%, transparent 69%),
+        radial-gradient(circle at 66% 62%, rgba(235,132,198,.1), transparent 56%);
+      filter: blur(42px);
+      animation: constellation-breathe 8s ease-in-out infinite alternate;
+    }
+    .skills-bg-pattern {
+      opacity: .42;
+      background-image:
+        radial-gradient(rgba(170,197,255,.22) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+    .skills-glow {
+      background:
+        radial-gradient(circle at 38% 42%, rgba(104,159,255,.13), transparent 56%),
+        radial-gradient(circle at 70% 68%, rgba(233,132,198,.1), transparent 52%);
+      filter: blur(88px);
+    }
+    .skills-section .bento-box {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(130,177,255,.105), transparent 55%),
+        linear-gradient(145deg, rgba(20,24,39,.84), rgba(11,13,23,.76));
+      border: 1px solid rgba(170,193,255,.17);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.075),
+        inset 0 -24px 48px rgba(5,8,18,.18),
+        0 18px 48px rgba(0,0,0,.2);
+      transform: translateZ(0);
+      transform-style: preserve-3d;
+      transition: transform .55s cubic-bezier(.2,.75,.2,1), border-color .45s ease, box-shadow .45s ease, background .45s ease;
+    }
+    .skills-section .bento-box:nth-child(even) {
+      background:
+        radial-gradient(ellipse at 88% 0%, rgba(233,137,204,.105), transparent 54%),
+        linear-gradient(145deg, rgba(20,21,36,.86), rgba(11,13,23,.78));
+    }
+    .skills-section .bento-box:hover {
+      transform: translateY(-6px) rotateX(1.2deg);
+      border-color: rgba(153,190,255,.36);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(130,177,255,.15), transparent 58%),
+        linear-gradient(145deg, rgba(24,29,47,.94), rgba(12,14,25,.88));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.1),
+        0 22px 58px rgba(44,86,166,.15),
+        0 0 34px rgba(110,157,255,.08);
+    }
+    .skills-section .box-title {
+      color: #b9d0ff;
+      text-shadow: 0 0 18px rgba(116,166,255,.22);
+    }
+    .skills-section .box-title::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9fc4ff;
+      box-shadow: 0 0 10px rgba(130,181,255,.9), 0 0 22px rgba(130,181,255,.42);
+    }
+    .skills-section .box-ai .box-title {
+      color: #f0b5df;
+      text-shadow: 0 0 18px rgba(231,137,201,.22);
+    }
+    .skills-section .box-ai .box-title::before {
+      background: #f0a9d9;
+      border: 0;
+      box-shadow: 0 0 10px rgba(239,157,215,.9), 0 0 22px rgba(239,157,215,.42);
+    }
+    .skills-section .skill-pill {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 9px 15px;
+      border-radius: 999px;
+      color: #e5edff;
+      border: 1px solid rgba(160,190,255,.24);
+      background:
+        radial-gradient(ellipse at 25% 0%, rgba(255,255,255,.14), transparent 58%),
+        linear-gradient(145deg, rgba(82,119,190,.2), rgba(23,29,49,.7));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.13),
+        inset 0 -5px 12px rgba(3,7,18,.28),
+        0 5px 14px rgba(0,0,0,.18),
+        0 0 16px rgba(105,154,255,.055);
+      transform: translateZ(12px);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease;
+    }
+    .skills-section .skill-pill::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      opacity: .55;
+      background: linear-gradient(112deg, transparent 20%, rgba(255,255,255,.13) 46%, transparent 68%);
+      transform: translateX(-115%);
+      transition: transform .7s ease;
+    }
+    .skills-section .skill-pill:hover {
+      color: #fff;
+      border-color: rgba(164,201,255,.64);
+      background: linear-gradient(145deg, rgba(99,148,235,.3), rgba(34,35,61,.82));
+      box-shadow: 0 8px 24px rgba(75,119,214,.18), 0 0 22px rgba(115,166,255,.16), inset 0 1px 0 rgba(255,255,255,.2);
+      transform: translateY(-4px) translateZ(24px) rotateX(5deg);
+    }
+    .skills-section .skill-pill:hover::after { transform: translateX(115%); }
+    .skills-section .box-ai .skill-pill {
+      border-color: rgba(235,160,215,.22);
+      background:
+        radial-gradient(ellipse at 25% 0%, rgba(255,255,255,.13), transparent 58%),
+        linear-gradient(145deg, rgba(157,83,145,.19), rgba(31,24,45,.72));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -5px 12px rgba(10,4,15,.25), 0 5px 14px rgba(0,0,0,.18), 0 0 16px rgba(232,133,198,.05);
+    }
+    .skills-section .box-ai .skill-pill:hover {
+      border-color: rgba(242,174,222,.62);
+      box-shadow: 0 8px 24px rgba(190,83,158,.16), 0 0 24px rgba(235,139,203,.15), inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    .skills-section .skill-text {
+      color: #b9b8ca;
+      transition: color .3s ease, text-shadow .3s ease;
+    }
+    .skills-section .skill-text::before {
+      color: #e9a5d4;
+      text-shadow: 0 0 10px rgba(235,145,207,.7);
+    }
+    .skills-section .skill-text:hover {
+      color: #f4e9fa;
+      text-shadow: 0 0 14px rgba(178,184,255,.32);
+    }
+    @keyframes constellation-drift {
+      from { transform: translate3d(-.5%, 0, 0); }
+      to { transform: translate3d(.8%, -1%, 0); }
+    }
+    @keyframes constellation-breathe {
+      from { opacity: .65; transform: scale(.94); }
+      to { opacity: 1; transform: scale(1.06); }
+    }
+    @media (max-width: 640px) {
+      .skills-section::before { inset: 4% -12% 0; opacity: .32; }
+      .skills-section::after { width: 92vw; right: -42%; top: 20%; }
+      .skills-section .bento-box:hover { transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .skills-section::before, .skills-section::after { animation: none; }
+      .skills-section .bento-box, .skills-section .skill-pill { transition: none; }
+    }
+
+    </style>
 </head>
 <body class="intro-screen">
 
