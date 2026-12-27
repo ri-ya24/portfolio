@@ -1718,6 +1718,100 @@
       .butterfly-art,.butterfly-intro { transition:none!important; }
     }
 
+  
+    /* GLOBAL DARK THEME — portfolio sections */
+    :root {
+      color-scheme: dark;
+      --bg-base: #08090d;
+      --text-primary: #f4f2f8;
+      --text-secondary: #a6a3b2;
+      --accent-blue: #83baff;
+      --accent-blue-light: rgba(104, 169, 255, .12);
+      --accent-pink: #f09acb;
+      --accent-pink-light: rgba(240, 154, 203, .12);
+      --glass-bg: rgba(13, 15, 24, .78);
+      --glass-border: rgba(213, 220, 255, .13);
+    }
+    body:not(.intro-screen) { background:#08090d; color:#f4f2f8; }
+    body:not(.intro-screen) .ambient-background { opacity:.9; }
+    .subtle-grid { background-image:radial-gradient(rgba(205,215,255,.075) 1px, transparent 1px); }
+    .navbar { background:rgba(8,9,15,.78); border-bottom-color:rgba(220,225,255,.1); }
+    .nav-brand,.nav-link:hover { color:#f7f5fb; }
+    .nav-link { color:#aaa8b8; }
+    .section-container,.about-section,.exploring-section,.skills-section,.projects-section,.certifications-section,.contact-section { color:#f4f2f8; }
+    .hero-heading,.about-heading .human,.about-subheading,.about-heading,.exploring-heading,.skills-heading,.projects-heading,.contact-heading,.cert-heading { color:#f4f2f8; }
+    .hero-description,.about-text,.exploring-description,.skills-desc,.projects-intro,.statement-secondary,.project-desc { color:#aaa8b8; }
+    .identity-tag { background:rgba(113,166,255,.1); color:#dbe8ff; }
+    .profile-img-large { border-color:#171b2a; box-shadow:0 12px 35px rgba(81,135,255,.2); }
+    .status-badge { background:#151824; color:#f4f2f8; border-color:rgba(220,225,255,.14); }
+    .btn-secondary { background:rgba(22,24,36,.8); color:#f4f2f8; border-color:rgba(220,225,255,.16); }
+    .btn-secondary:hover { background:#202438; border-color:rgba(220,225,255,.3); color:#f09acb; }
+    .visual-card,.tile,.explore-card,.bento-box,.skill-card,.project-card,.cert-cta-block,.contact-card,.research-paper {
+      background:rgba(17,19,29,.76); border-color:rgba(210,220,255,.12); color:#f4f2f8;
+      box-shadow:0 18px 50px rgba(0,0,0,.18);
+    }
+    .tile:hover,.explore-card:hover,.project-card:hover,.contact-card:hover {
+      background:rgba(25,29,44,.92); border-color:rgba(126,174,255,.35);
+      box-shadow:0 18px 48px rgba(30,70,140,.18);
+    }
+    .tile-label,.card-number,.card-arrow,.skill-text,.box-title,.project-title,.contact-card-title { color:#f1eff8; }
+    .tile-text,.statement-primary,.statement-3 { color:#f4f2f8; }
+    .year-badge { background:rgba(20,22,33,.8); color:#b8b6c5; border-color:rgba(220,225,255,.14); }
+    .explore-card::before { background:radial-gradient(circle at 30% 20%,rgba(90,145,255,.13),transparent 60%); }
+    .explore-card::after { background:radial-gradient(circle,rgba(240,120,190,.16),transparent 70%); }
+    .skill-pill,.ptag { background:rgba(103,153,255,.12); border-color:rgba(140,180,255,.18); color:#dce8ff; }
+    .cert-subtext,.contact-subheading { color:#aaa8b8; }
+    .cert-btn { color:#f4f2f8; border-color:rgba(220,225,255,.2); }
+    .contact-card-action,.footer-links a { color:#b9c9f1; }
+    .site-footer { background:#08090d; border-top:1px solid rgba(220,225,255,.1); color:#a6a3b2; }
+    .footer-left strong { color:#f4f2f8; }
+    .footer-copy { color:#858293; }
+    .research-paper,.img-placeholder { background:linear-gradient(145deg,rgba(19,25,43,.96),rgba(20,15,31,.96)); }
+    /* Keep the butterfly entrance's own pink/blue visual treatment intact. */
+    .butterfly-intro { color:#f8f8ff; }
+    /* Hasnain-inspired featured-work presentation */
+    .work-section { max-width:1320px; margin:0 auto; padding:132px 6% 120px; position:relative; }
+    .work-kicker { display:flex; align-items:center; gap:12px; color:#9abaff; font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; margin-bottom:22px; }
+    .work-kicker::before { content:""; width:28px; height:1px; background:#f09acb; }
+    .work-heading { font:700 clamp(2.7rem,6vw,5.2rem)/.98 var(--font-heading); letter-spacing:-.055em; max-width:780px; margin-bottom:18px; color:#f5f3fb; }
+    .work-heading span { color:#9bbcff; }
+    .work-intro { max-width:620px; color:#a8a6b5; font-size:1.02rem; line-height:1.75; margin-bottom:42px; }
+    .work-filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px; }
+    .work-filter { border:1px solid rgba(210,220,255,.16); border-radius:999px; background:rgba(18,20,31,.7); color:#aaa8b8; padding:10px 18px; font:600 .76rem var(--font-body); letter-spacing:.08em; cursor:pointer; transition:var(--transition-smooth); }
+    .work-filter.active,.work-filter:hover { color:#fff; border-color:rgba(139,179,255,.55); background:linear-gradient(110deg,rgba(91,139,255,.2),rgba(232,133,194,.14)); }
+    .work-showcase { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr); gap:clamp(28px,5vw,72px); align-items:stretch; border:1px solid rgba(210,220,255,.13); border-radius:26px; padding:clamp(18px,3vw,34px); background:linear-gradient(135deg,rgba(18,21,34,.96),rgba(12,13,21,.92)); box-shadow:0 28px 80px rgba(0,0,0,.28); }
+    .work-visual { min-height:430px; border-radius:18px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; isolation:isolate; background:radial-gradient(ellipse at 25% 25%,rgba(86,147,255,.3),transparent 48%),radial-gradient(ellipse at 78% 75%,rgba(222,113,183,.22),transparent 48%),linear-gradient(145deg,#10182b,#171323 65%,#0c111b); }
+    .work-visual::before { content:""; position:absolute; inset:0; opacity:.34; background-image:linear-gradient(rgba(220,230,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(220,230,255,.09) 1px,transparent 1px); background-size:38px 38px; mask-image:linear-gradient(to bottom,black,transparent 88%); }
+    .work-visual::after { content:""; position:absolute; width:330px; height:330px; border:1px solid rgba(176,205,255,.22); border-radius:50%; box-shadow:0 0 80px rgba(93,149,255,.16),inset 0 0 70px rgba(211,132,199,.1); }
+    .visual-mark { position:relative; z-index:1; text-align:center; padding:30px; }
+    .visual-mark small { display:block; color:#a9c7ff; letter-spacing:.24em; font-size:.68rem; margin-bottom:16px; }
+    .visual-mark strong { display:block; color:#f7f6ff; font:600 clamp(2.2rem,5vw,4.4rem)/1 var(--font-heading); letter-spacing:-.06em; max-width:440px; }
+    .visual-mark em { display:block; margin-top:18px; color:#d7b4df; font-style:normal; font-size:.76rem; letter-spacing:.12em; }
+    .visual-bars { position:absolute; bottom:24px; left:26px; right:26px; height:62px; display:flex; align-items:end; gap:8px; opacity:.55; }
+    .visual-bars i { display:block; flex:1; border:1px solid rgba(167,198,255,.4); border-bottom:0; border-radius:5px 5px 0 0; background:linear-gradient(to top,rgba(91,139,255,.1),rgba(151,191,255,.45)); }
+    .visual-bars i:nth-child(1){height:28%}.visual-bars i:nth-child(2){height:52%}.visual-bars i:nth-child(3){height:38%}.visual-bars i:nth-child(4){height:76%}.visual-bars i:nth-child(5){height:58%}.visual-bars i:nth-child(6){height:92%}.visual-bars i:nth-child(7){height:68%}.visual-bars i:nth-child(8){height:100%}.visual-bars i:nth-child(9){height:72%}.visual-bars i:nth-child(10){height:88%}
+    .work-details { display:flex; flex-direction:column; justify-content:center; padding:8px 4px; }
+    .work-meta { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; color:#a6a4b4; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
+    .work-count { color:#9ebeff; font-variant-numeric:tabular-nums; }
+    .work-type { color:#e6a8d2; }
+    .work-title { color:#f5f3fb; font:600 clamp(2rem,3.8vw,3.3rem)/1.05 var(--font-heading); letter-spacing:-.045em; margin-bottom:18px; }
+    .work-description { color:#aaa8b8; font-size:1rem; line-height:1.8; margin-bottom:26px; }
+    .work-tags { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:32px; }
+    .work-tag { color:#dce8ff; border:1px solid rgba(143,181,255,.2); background:rgba(101,147,255,.1); border-radius:5px; padding:7px 10px; font-size:.74rem; }
+    .work-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .work-link { display:inline-flex; align-items:center; gap:10px; padding:12px 17px; border:1px solid rgba(195,211,255,.22); border-radius:7px; text-decoration:none; color:#f4f2fa; font-size:.86rem; transition:var(--transition-smooth); }
+    .work-link.primary { background:linear-gradient(110deg,rgba(99,146,255,.25),rgba(224,128,191,.18)); border-color:rgba(151,184,255,.42); }
+    .work-link:hover { transform:translateY(-3px); border-color:#a9c7ff; }
+    .work-navigation { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:24px; }
+    .work-nav-buttons { display:flex; gap:10px; }
+    .work-nav { width:46px; height:46px; border:1px solid rgba(210,220,255,.2); border-radius:50%; background:#141725; color:#f5f3fb; font-size:1.25rem; cursor:pointer; transition:var(--transition-smooth); }
+    .work-nav:hover { background:#27324d; border-color:#9abaff; transform:translateY(-2px); }
+    .work-progress { height:2px; background:rgba(210,220,255,.13); flex:1; max-width:240px; overflow:hidden; }
+    .work-progress span { display:block; width:0; height:100%; background:linear-gradient(90deg,#8ab8ff,#ef9bca); transition:width .35s ease; }
+    .work-slide[hidden] { display:none!important; }
+    @media(max-width:850px) { .work-showcase { grid-template-columns:1fr; } .work-visual { min-height:320px; } }
+    @media(max-width:600px) { .work-section { padding:96px 5% 82px; } .work-showcase { padding:14px; border-radius:20px; } .work-visual { min-height:270px; } .work-details { padding:12px 5px 4px; } .work-navigation { align-items:center; } }
+
   </style>
 </head>
 <body class="intro-screen">
@@ -2049,22 +2143,52 @@
       if(statementLines.length > 0) {
         statementObserver.observe(document.querySelector('.ending-statement'));
       }
-      // TAB SWITCHING LOGIC FOR PROJECTS
-      const tabBtns = document.querySelectorAll('.tab-btn');
-      const tabPanels = document.querySelectorAll('.tab-panel');
 
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          // Remove active class from all buttons and panels
-          tabBtns.forEach(b => b.classList.remove('active'));
-          tabPanels.forEach(p => p.classList.remove('active'));
-
-          // Add active class to clicked button and target panel
-          btn.classList.add('active');
-          const targetTab = btn.getAttribute('data-tab');
-          document.getElementById(targetTab).classList.add('active');
-        });
+      // Featured work: category filters + previous/next navigation.
+      const workSlides = Array.from(document.querySelectorAll('.work-slide'));
+      const workFilters = Array.from(document.querySelectorAll('.work-filter'));
+      const workCount = document.getElementById('work-count');
+      const workType = document.getElementById('work-type');
+      const visualKicker = document.getElementById('work-visual-kicker');
+      const visualTitle = document.getElementById('work-visual-title');
+      const visualSubtitle = document.getElementById('work-visual-subtitle');
+      const progressFill = document.getElementById('work-progress-fill');
+      let workCategory = 'data';
+      let workIndex = 0;
+      const visibleWork = () => workSlides.filter(slide => slide.dataset.category === workCategory);
+      const showWork = () => {
+        const items = visibleWork();
+        if (!items.length) return;
+        workSlides.forEach(slide => { slide.hidden = true; });
+        const active = items[workIndex];
+        active.hidden = false;
+        const total = items.length;
+        const number = String(workIndex + 1).padStart(2,'0');
+        workCount.textContent = number + ' / ' + String(total).padStart(2,'0');
+        workType.textContent = workCategory === 'data' ? 'DATA & BUSINESS' : 'AI / GEN AI';
+        visualKicker.textContent = active.dataset.kicker;
+        visualTitle.innerHTML = active.dataset.visual;
+        visualSubtitle.textContent = active.dataset.subtitle;
+        progressFill.style.width = ((workIndex + 1) / total * 100) + '%';
+      };
+      workFilters.forEach(button => button.addEventListener('click', () => {
+        workFilters.forEach(item => item.classList.toggle('active', item === button));
+        workCategory = button.dataset.workFilter;
+        workIndex = 0;
+        showWork();
+      }));
+      document.getElementById('work-prev')?.addEventListener('click', () => {
+        const total = visibleWork().length;
+        workIndex = (workIndex - 1 + total) % total;
+        showWork();
       });
+      document.getElementById('work-next')?.addEventListener('click', () => {
+        const total = visibleWork().length;
+        workIndex = (workIndex + 1) % total;
+        showWork();
+      });
+      showWork();
+
     });
   </script>
 
@@ -2314,276 +2438,85 @@
 
   </section>
   <!-- 05: PROJECTS SECTION -->
-  <section id="projects" class="projects-section">
-    
-    <!-- Section Header -->
-    <div class="projects-header reveal-up">
-      <h2 class="projects-heading">Things I’ve Built & Explored</h2>
-      <p class="projects-intro">
-        A collection of analytical projects, AI experiments, and research work — built to turn data, ideas, and questions into meaningful insights.
-      </p>
-    </div>
-
-    <!-- Interactive Tabs -->
-    <div class="project-tabs reveal-up" style="transition-delay: 0.1s;">
-      <button class="tab-btn active" data-tab="tab-data">DATA & BUSINESS</button>
-      <button class="tab-btn" data-tab="tab-ai">AI / GEN AI</button>
-      <button class="tab-btn" data-tab="tab-research">RESEARCH</button>
-    </div>
-   <!-- ==========================================
-     TAB PANEL 1: DATA & BUSINESS ANALYTICS
-     ========================================== -->
-<div id="tab-data" class="tab-panel active">
-  <p class="tab-intro-text">
-    From raw datasets to business decisions — exploring patterns, performance, and opportunities through data.
-  </p>
   
-  <div class="projects-grid">
+  <section id="projects" class="work-section">
+    <div class="work-kicker reveal-up">Selected work / 05</div>
+    <h2 class="work-heading reveal-up">A closer look at <span>what I build.</span></h2>
+    <p class="work-intro reveal-up">A selection of data analytics and applied AI projects — each built to explore a real problem, work with information, and turn it into something useful.</p>
 
-    <!-- Project 1: Seasonal Agriculture Performance Analysis -->
-    <div class="project-card featured">
-      <div class="project-image-wrapper">
-        <div class="img-placeholder">
-          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="rgba(57,121,184,0.4)" stroke-width="1.5">
-            <path d="M3 20h18"/>
-            <path d="M5 20V10"/>
-            <path d="M9 20V6"/>
-            <path d="M13 20v-4"/>
-            <path d="M17 20V3"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="project-content">
-        <h3 class="project-title">Seasonal Agriculture Performance Analysis</h3>
-
-        <p class="project-desc">
-          Analysing agricultural performance across seasons, crops, and key production indicators to uncover patterns and support data-driven insights.
-        </p>
-
-        <div class="project-tags">
-          <span class="ptag">Python</span>
-          <span class="ptag">Pandas</span>
-          <span class="ptag">EDA</span>
-          <span class="ptag">Data Analysis</span>
-        </div>
-
-        <a href="https://github.com/ri-ya24/seasonal-agriculture-performance-analysis"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link">
-          View Project <span>→</span>
-        </a>
-      </div>
+    <div class="work-filters reveal-up" role="group" aria-label="Filter projects">
+      <button class="work-filter active" type="button" data-work-filter="data">DATA & BUSINESS</button>
+      <button class="work-filter" type="button" data-work-filter="ai">AI / GEN AI</button>
     </div>
 
-    <!-- Project 2: Retail Sales Intelligence -->
-    <div class="project-card">
-      <div class="project-content">
-        <h3 class="project-title">Retail Sales Intelligence</h3>
-
-        <p class="project-desc">
-          Turning retail data into actionable sales and profitability insights using exploratory data analysis.
-        </p>
-
-        <div class="project-tags">
-          <span class="ptag">Python</span>
-          <span class="ptag">Pandas</span>
-          <span class="ptag">Power BI</span>
-          <span class="ptag">EDA</span>
+    <div class="work-showcase reveal-up">
+      <div class="work-visual" aria-label="Abstract project cover artwork">
+        <div class="visual-mark">
+          <small id="work-visual-kicker">DATA / ANALYTICS</small>
+          <strong id="work-visual-title">Patterns<br/>into insight.</strong>
+          <em id="work-visual-subtitle">EXPLORE THE SIGNAL</em>
         </div>
-
-        <a href="https://github.com/ri-ya24/retail-sales-eda"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link">
-          View Project <span>→</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 3: MediFlow Pharmacy Analytics -->
-    <div class="project-card">
-      <div class="project-content">
-        <h3 class="project-title">MediFlow Pharmacy Analytics</h3>
-
-        <p class="project-desc">
-          Analysing pharmaceutical demand and inventory performance to uncover stockout and inventory risks.
-        </p>
-
-        <div class="project-tags">
-          <span class="ptag">Excel</span>
-          <span class="ptag">XLOOKUP</span>
-          <span class="ptag">Pivot Tables</span>
-          <span class="ptag">Analytics</span>
-        </div>
-
-        <a href="https://github.com/ri-ya24/mediflow-pharmacy-analytics"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link">
-          View <span>→</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 4: NYC Airbnb Market Analysis -->
-    <div class="project-card">
-      <div class="project-content">
-        <h3 class="project-title">NYC Airbnb Market Analysis</h3>
-
-        <p class="project-desc">
-          Exploring 100K+ Airbnb listings to understand neighbourhood, pricing, availability and market patterns.
-        </p>
-
-        <div class="project-tags">
-          <span class="ptag">Python</span>
-          <span class="ptag">Pandas</span>
-          <span class="ptag">Matplotlib</span>
-          <span class="ptag">Seaborn</span>
-        </div>
-
-        <a href="https://github.com/ri-ya24/Airbnb_Hotel_Booking_Analysis"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link">
-          View <span>→</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 5: Advanced SQL Customer Sales Intelligence -->
-    <div class="project-card">
-      <div class="project-content">
-        <h3 class="project-title">Advanced SQL Customer Sales Intelligence</h3>
-
-        <p class="project-desc">
-          Leveraging complex SQL queries and window functions to extract customer behaviour patterns, sales trends, and business KPIs.
-        </p>
-
-        <div class="project-tags">
-          <span class="ptag">SQL</span>
-          <span class="ptag">Data Analysis</span>
-          <span class="ptag">Customer Intel</span>
-          <span class="ptag">KPIs</span>
-        </div>
-
-        <a href="https://github.com/ri-ya24/Advanced-SQL-Customer-Sales-Intelligence"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link">
-          View <span>→</span>
-        </a>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-
-<!-- ==========================================
-     TAB PANEL 2: AI / GEN AI
-     ========================================== -->
-<div id="tab-ai" class="tab-panel">
-  <p class="tab-intro-text">
-    Building practical AI systems that combine machine learning, GenAI, and data-driven problem solving.
-  </p>
-
-  <div class="projects-grid">
-
-    <!-- Project 1: ClimatePulse -->
-    <div class="project-card featured">
-      <div class="project-image-wrapper">
-        <div class="img-placeholder">
-          <svg width="60" height="60" viewBox="0 0 24 24" fill="none"
-               stroke="rgba(57,121,184,0.4)" stroke-width="1.5">
-            <path d="M12 3v18"/>
-            <path d="M3 12h18"/>
-            <path d="M5 5l14 14"/>
-            <path d="M19 5L5 19"/>
-          </svg>
-        </div>
+        <div class="visual-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
 
-      <div class="project-content">
-        <h3 class="project-title">ClimatePulse</h3>
-
-        <p class="project-desc">
-          An AI-powered climate impact platform combining historical weather data, live environmental indicators, climate projections, and machine learning to explore how climate patterns may affect everyday conditions.
-        </p>
-
-        <div class="project-tags">
-          <span class="ptag">Python</span>
-          <span class="ptag">Machine Learning</span>
-          <span class="ptag">PostgreSQL</span>
-          <span class="ptag">Streamlit</span>
-          <span class="ptag">APIs</span>
-        </div>
-
-        <a href="https://github.com/ri-ya24/ClimatePulse"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link">
-          View Project <span>→</span>
-        </a>
-      </div>
-    </div>
-
-
-    <!-- Project 2: CareerLens -->
-    <div class="project-card">
-      <div class="project-content">
-        <h3 class="project-title">CareerLens</h3>
-
-        <p class="project-desc">
-          An AI-powered tech career market explorer that combines interactive job-market analytics with GenAI to uncover hiring patterns, skill demand, experience requirements, and salary trends.
-        </p>
-
-        <div class="project-tags">
-          <span class="ptag">Python</span>
-          <span class="ptag">Pandas</span>
-          <span class="ptag">Plotly</span>
-          <span class="ptag">Streamlit</span>
-          <span class="ptag">GenAI</span>
-        </div>
-
-        <a href="https://github.com/ri-ya24/CareerLens"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="project-link">
-          View Project <span>→</span>
-        </a>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-    <!-- ==========================================
-         TAB PANEL 3: RESEARCH 
-         ========================================== -->
-    <div id="tab-research" class="tab-panel">
-      <div class="research-container">
-        <div class="research-paper">
-          <div class="rs-label">RESEARCH</div>
-          <h3 class="rs-title">Questions worth investigating.</h3>
-          
-          <div class="rs-divider"></div>
-          
-          <div class="rs-topic">Generative AI × Business Analytics</div>
-          <span class="rs-status">Research in Progress</span>
-          
-          <p class="rs-desc">
-            Exploring the intersection of Generative AI, data analytics and decision-making. Focusing on LLM-based analysis, insights & decision recommendations.
-          </p>
-          
-          <a href="#" class="rs-link">IN PROGRESS ↗</a>
+      <div class="work-details">
+        <div class="work-meta"><span class="work-count" id="work-count">01 / 05</span><span class="work-type" id="work-type">DATA & BUSINESS</span></div>
+        <div id="work-slides">
+          <article class="work-slide" data-category="data" data-title="Seasonal Agriculture Performance Analysis" data-kicker="DATA / ANALYTICS" data-visual="Seasonal<br/>patterns." data-subtitle="AGRICULTURE PERFORMANCE">
+            <h3 class="work-title">Seasonal Agriculture Performance Analysis</h3>
+            <p class="work-description">Analysing agricultural performance across seasons, crops, and key production indicators to uncover patterns and support data-driven insights.</p>
+            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Pandas</span><span class="work-tag">EDA</span><span class="work-tag">Data Analysis</span></div>
+            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/seasonal-agriculture-performance-analysis" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
+          </article>
+          <article class="work-slide" data-category="data" data-title="Retail Sales Intelligence" data-kicker="BUSINESS / INTELLIGENCE" data-visual="Sales<br/>signals." data-subtitle="RETAIL PERFORMANCE">
+            <h3 class="work-title">Retail Sales Intelligence</h3>
+            <p class="work-description">Turning retail data into actionable sales and profitability insights using exploratory data analysis.</p>
+            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Pandas</span><span class="work-tag">Power BI</span><span class="work-tag">EDA</span></div>
+            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/retail-sales-eda" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
+          </article>
+          <article class="work-slide" data-category="data" data-title="MediFlow Pharmacy Analytics" data-kicker="DATA / OPERATIONS" data-visual="Smarter<br/>inventory." data-subtitle="PHARMACY ANALYTICS">
+            <h3 class="work-title">MediFlow Pharmacy Analytics</h3>
+            <p class="work-description">Analysing pharmaceutical demand and inventory performance to uncover stockout and inventory risks.</p>
+            <div class="work-tags"><span class="work-tag">Excel</span><span class="work-tag">XLOOKUP</span><span class="work-tag">Pivot Tables</span><span class="work-tag">Analytics</span></div>
+            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/mediflow-pharmacy-analytics" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
+          </article>
+          <article class="work-slide" data-category="data" data-title="NYC Airbnb Market Analysis" data-kicker="DATA / MARKET ANALYSIS" data-visual="Market<br/>patterns." data-subtitle="AIRBNB LISTING INSIGHTS">
+            <h3 class="work-title">NYC Airbnb Market Analysis</h3>
+            <p class="work-description">Exploring 100K+ Airbnb listings to understand neighbourhood, pricing, availability and market patterns.</p>
+            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Pandas</span><span class="work-tag">Matplotlib</span><span class="work-tag">Seaborn</span></div>
+            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/Airbnb_Hotel_Booking_Analysis" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
+          </article>
+          <article class="work-slide" data-category="data" data-title="Advanced SQL Customer Sales Intelligence" data-kicker="SQL / BUSINESS ANALYTICS" data-visual="Customer<br/>intelligence." data-subtitle="SALES & CUSTOMER KPIs">
+            <h3 class="work-title">Advanced SQL Customer Sales Intelligence</h3>
+            <p class="work-description">Leveraging complex SQL queries and window functions to extract customer behaviour patterns, sales trends, and business KPIs.</p>
+            <div class="work-tags"><span class="work-tag">SQL</span><span class="work-tag">Data Analysis</span><span class="work-tag">Customer Intelligence</span><span class="work-tag">KPIs</span></div>
+            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/Advanced-SQL-Customer-Sales-Intelligence" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
+          </article>
+          <article class="work-slide" data-category="ai" data-title="ClimatePulse" data-kicker="APPLIED AI / CLIMATE" data-visual="Climate<br/>signals." data-subtitle="ENVIRONMENTAL INTELLIGENCE" hidden>
+            <h3 class="work-title">ClimatePulse</h3>
+            <p class="work-description">An AI-powered climate impact platform combining historical weather data, live environmental indicators, climate projections, and machine learning to explore how climate patterns may affect everyday conditions.</p>
+            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Machine Learning</span><span class="work-tag">PostgreSQL</span><span class="work-tag">Streamlit</span><span class="work-tag">APIs</span></div>
+            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/ClimatePulse" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
+          </article>
+          <article class="work-slide" data-category="ai" data-title="CareerLens" data-kicker="AI / CAREER ANALYTICS" data-visual="Career<br/>signals." data-subtitle="TECH JOB MARKET EXPLORER" hidden>
+            <h3 class="work-title">CareerLens</h3>
+            <p class="work-description">An AI-powered tech career market explorer that combines interactive job-market analytics with GenAI to uncover hiring patterns, skill demand, experience requirements, and salary trends.</p>
+            <div class="work-tags"><span class="work-tag">Python</span><span class="work-tag">Pandas</span><span class="work-tag">Plotly</span><span class="work-tag">Streamlit</span><span class="work-tag">GenAI</span></div>
+            <div class="work-actions"><a class="work-link primary" href="https://github.com/ri-ya24/CareerLens" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></div>
+          </article>
         </div>
       </div>
     </div>
 
+    <div class="work-navigation reveal-up">
+      <div class="work-progress" aria-hidden="true"><span id="work-progress-fill"></span></div>
+      <div class="work-nav-buttons">
+        <button class="work-nav" id="work-prev" type="button" aria-label="Previous project">←</button>
+        <button class="work-nav" id="work-next" type="button" aria-label="Next project">→</button>
+      </div>
+    </div>
   </section>
-  <!-- 06: CERTIFICATIONS CTA -->
+
   <section id="certifications" class="certifications-section">
     <div class="cert-cta-block reveal-up">
       <div class="cert-left">
