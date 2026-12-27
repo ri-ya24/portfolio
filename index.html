@@ -2314,6 +2314,19 @@
     @media(max-width:760px){.mason-home{padding-top:105px;min-height:92svh}.home-name{font-size:clamp(3.8rem,17vw,5.6rem)}.home-role{font-size:.6rem;letter-spacing:.24em}.desk-scene{height:360px;width:112%}.laptop-wrap{width:65%;height:53%;top:22%}.desk-cup{right:8%;bottom:16%}.desk-orb{left:8%;bottom:18%}.project-screen-shell{min-height:65vh;padding:20px}.project-screen-controls{font-size:.6rem}.project-step{padding:9px 11px;font-size:.7rem}}
     @media(prefers-reduced-motion:reduce){.desk-halo,.laptop-wrap,.desk-spark{animation:none!important}.projects-drawer,.project-screen-shell,.project-feature{animation:none!important}body.projects-open .laptop-wrap{transition:none}}
 
+  
+    /* The workspace is the landing view; About and Projects open only on request. */
+    .about-view[hidden]{display:none!important}
+    .about-view:not([hidden]){position:fixed;inset:0;z-index:1100;display:grid;place-items:center;overflow:auto;max-width:none;width:100%;height:100%;padding:105px 5% 45px;margin:0;background:rgba(5,6,14,.96);backdrop-filter:blur(24px);animation:screen-arrive .45s ease both}
+    .about-view .about-card{width:min(1120px,100%);margin:auto}
+    .about-card-top{display:flex;align-items:center;gap:14px}
+    .about-card-top>span{margin-right:auto}
+    body.about-open,body.projects-open{overflow:hidden}
+    body.about-open .navbar,body.projects-open .navbar{pointer-events:none}
+    #about-toggle[aria-expanded="true"],#projects-toggle[aria-expanded="true"]{color:#e9a7d3}
+    #projects-toggle,#about-toggle{cursor:pointer}
+    @media(max-width:760px){.about-view:not([hidden]){padding:90px 5% 28px}.about-view .about-card{max-height:100%;overflow:auto}}
+
   </style>
 </head>
 <body class="intro-screen">
@@ -2424,7 +2437,7 @@
     <a href="#home" class="nav-brand">RIYA<span>.</span></a>
     <div class="nav-links">
       <button class="nav-link nav-project-toggle" id="projects-toggle" type="button" aria-expanded="false" aria-controls="projects-drawer">Projects <span class="nav-chevron">⌄</span></button>
-      <a href="#about" class="nav-link">About</a>
+      <button type="button" class="nav-link" id="about-toggle" aria-expanded="false" aria-controls="about-view">About</button>
     </div>
     <div class="nav-actions">
       <a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">RESUME</a>
@@ -2491,10 +2504,10 @@
   </section>
 
   <!-- 02: ABOUT SECTION -->
-  <section id="about" class="about-section mason-about">
+  <section id="about-view" class="about-section mason-about about-view" aria-label="About Riya" hidden>
     <div class="about-card">
       <div class="about-copy">
-        <div class="about-card-top"><span>ABOUT</span><a href="https://www.linkedin.com/in/riya-singh-1696b7363/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></div>
+        <div class="about-card-top"><span>ABOUT</span><button type="button" class="drawer-close" id="about-close" aria-label="Close About">×</button><a href="https://www.linkedin.com/in/riya-singh-1696b7363/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></div>
         <h2>Hello!</h2>
         <p>I'm Riya, a BCA student at the University of Lucknow, exploring the intersection of Data Analytics, Business Intelligence and Applied AI.</p>
         <p>I enjoy working with data, understanding real-world problems and building practical projects that turn ideas into useful insights. I'm also developing my research interests through hands-on learning.</p>
@@ -2714,20 +2727,31 @@
       const toggle = document.getElementById("projects-toggle");
       const drawer = document.getElementById("projects-drawer");
       const close = document.getElementById("projects-close");
+      const aboutToggle = document.getElementById("about-toggle");
+      const aboutView = document.getElementById("about-view");
+      const aboutClose = document.getElementById("about-close");
       const sourceProjects = [...document.querySelectorAll("#drawer-project-list .drawer-project")];
       const carousel = document.getElementById("project-carousel");
       const counter = document.getElementById("project-counter");
       const prev = document.getElementById("project-prev");
       const next = document.getElementById("project-next");
       let activeProject = 0;
+      const closeViews = () => {
+        if(drawer) drawer.hidden=true;
+        if(aboutView) aboutView.hidden=true;
+        document.body.classList.remove("projects-open","about-open");
+        toggle?.setAttribute("aria-expanded","false");
+        aboutToggle?.setAttribute("aria-expanded","false");
+      };
       const renderProject = () => {
-        if (!sourceProjects.length || !carousel) return;
-        const item=sourceProjects[activeProject], number=item.querySelector(".drawer-project-no")?.textContent?.trim()||String(activeProject+1).padStart(2,"0");
+        if(!sourceProjects.length||!carousel)return;
+        const item=sourceProjects[activeProject];
+        const number=item.querySelector(".drawer-project-no")?.textContent?.trim()||String(activeProject+1).padStart(2,"0");
         const type=item.querySelector(".drawer-project-type")?.textContent?.trim()||"SELECTED WORK";
         const title=item.querySelector("h3")?.textContent?.trim()||"Project";
         const description=item.querySelector("p")?.textContent?.trim()||"";
         const link=item.querySelector(".drawer-view")?.getAttribute("href")||"https://github.com/ri-ya24";
-        carousel.innerHTML="";
+        carousel.replaceChildren();
         const card=document.createElement("article");card.className="project-feature";
         const no=document.createElement("span");no.className="project-feature-no";no.textContent=number+" / "+String(sourceProjects.length).padStart(2,"0");
         const category=document.createElement("span");category.className="project-feature-type";category.textContent=type;
@@ -2736,20 +2760,31 @@
         const repo=document.createElement("a");repo.className="project-repo";repo.href=link;repo.target="_blank";repo.rel="noopener noreferrer";repo.textContent="View Repository ↗";
         card.append(no,category,heading,copy,repo);carousel.append(card);
         if(counter)counter.textContent=String(activeProject+1).padStart(2,"0")+" / "+String(sourceProjects.length).padStart(2,"0");
+        if(prev)prev.disabled=sourceProjects.length<2;
+        if(next)next.disabled=sourceProjects.length<2;
       };
-      const setDrawer = open => {
-        if(!toggle||!drawer)return;
-        drawer.hidden=!open;document.body.classList.toggle("projects-open",open);
-        toggle.setAttribute("aria-expanded",String(open));
-        if(open){activeProject=0;renderProject();}
+      const openProjects = () => {
+        closeViews();
+        if(!drawer)return;
+        activeProject=0;renderProject();drawer.hidden=false;
+        document.body.classList.add("projects-open");
+        toggle?.setAttribute("aria-expanded","true");
       };
-      toggle?.addEventListener("click",()=>setDrawer(drawer.hidden));
-      close?.addEventListener("click",()=>setDrawer(false));
-      prev?.addEventListener("click",()=>{activeProject=(activeProject-1+sourceProjects.length)%sourceProjects.length;renderProject();});
-      next?.addEventListener("click",()=>{activeProject=(activeProject+1)%sourceProjects.length;renderProject();});
+      const openAbout = () => {
+        closeViews();
+        if(!aboutView)return;
+        aboutView.hidden=false;document.body.classList.add("about-open");
+        aboutToggle?.setAttribute("aria-expanded","true");
+      };
+      toggle?.addEventListener("click",openProjects);
+      close?.addEventListener("click",closeViews);
+      aboutToggle?.addEventListener("click",openAbout);
+      aboutClose?.addEventListener("click",closeViews);
+      prev?.addEventListener("click",()=>{if(!sourceProjects.length)return;activeProject=(activeProject-1+sourceProjects.length)%sourceProjects.length;renderProject();});
+      next?.addEventListener("click",()=>{if(!sourceProjects.length)return;activeProject=(activeProject+1)%sourceProjects.length;renderProject();});
       document.addEventListener("keydown",event=>{
-        if(drawer&&!drawer.hidden){
-          if(event.key==="Escape")setDrawer(false);
+        if(event.key==="Escape")closeViews();
+        if(drawer&&!drawer.hidden&&sourceProjects.length){
           if(event.key==="ArrowRight"){activeProject=(activeProject+1)%sourceProjects.length;renderProject();}
           if(event.key==="ArrowLeft"){activeProject=(activeProject-1+sourceProjects.length)%sourceProjects.length;renderProject();}
         }
