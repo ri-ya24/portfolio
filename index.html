@@ -1812,6 +1812,88 @@
     @media(max-width:850px) { .work-showcase { grid-template-columns:1fr; } .work-visual { min-height:320px; } }
     @media(max-width:600px) { .work-section { padding:96px 5% 82px; } .work-showcase { padding:14px; border-radius:20px; } .work-visual { min-height:270px; } .work-details { padding:12px 5px 4px; } .work-navigation { align-items:center; } }
 
+  
+    /* ==========================================================================
+       DARK ATMOSPHERE — soft butterfly-inspired blue / pink ambient lighting
+       ========================================================================== */
+    :root {
+      --bg-base: #07070D;
+      --text-primary: #F3F1F8;
+      --text-secondary: #AAA6B8;
+      --accent-blue: #8ABEFF;
+      --accent-blue-light: rgba(110, 169, 255, 0.12);
+      --accent-pink: #E7A0CE;
+      --accent-pink-light: rgba(231, 160, 206, 0.11);
+      --glass-bg: rgba(9, 9, 17, 0.78);
+      --glass-border: rgba(190, 178, 224, 0.13);
+    }
+    body {
+      background:
+        radial-gradient(ellipse 48% 34% at 8% 16%, rgba(93, 115, 214, 0.095), transparent 72%),
+        radial-gradient(ellipse 42% 30% at 91% 42%, rgba(202, 105, 174, 0.075), transparent 74%),
+        radial-gradient(ellipse 52% 35% at 46% 94%, rgba(75, 139, 207, 0.065), transparent 76%),
+        #07070D;
+      color: var(--text-primary);
+    }
+    .ambient-background .glow-1 { background: rgba(217,108,194,0.10); }
+    .ambient-background .glow-2 { background: rgba(87,139,226,0.12); }
+    .ambient-background .glow-3 { background: rgba(217,108,194,0.065); }
+    .subtle-grid {
+      background-image: radial-gradient(rgba(202, 194, 225, 0.045) 1px, transparent 1px);
+    }
+    .navbar {
+      background: rgba(7, 7, 13, 0.76);
+      border-bottom-color: rgba(190, 178, 224, 0.12);
+    }
+    .profile-img-large { border-color: rgba(225, 220, 242, 0.75); }
+    .status-badge, .btn-secondary, .visual-card, .tile, .bento-box,
+    .work-showcase, .work-visual, .cert-cta-block, .contact-card,
+    .explore-card, .year-badge {
+      background-color: rgba(17, 17, 29, 0.72);
+      border-color: rgba(190, 178, 224, 0.14);
+      color: var(--text-primary);
+    }
+    .tile:hover, .explore-card:hover {
+      background: rgba(25, 25, 42, 0.88);
+      border-color: rgba(138, 190, 255, 0.32);
+      box-shadow: 0 14px 38px rgba(67, 105, 190, 0.12);
+    }
+    .btn-primary { background: #668ED8; border-color: #668ED8; }
+    .btn-primary:hover { background: #789FE7; }
+    .btn-secondary:hover {
+      background: rgba(35, 29, 49, 0.92);
+      border-color: rgba(231, 160, 206, 0.35);
+      color: var(--accent-pink);
+    }
+    .visual-card {
+      box-shadow: 0 20px 55px rgba(75, 117, 205, 0.10),
+                  0 0 70px rgba(205, 115, 183, 0.045);
+    }
+    .work-visual {
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(108, 146, 235, 0.22), transparent 58%),
+        radial-gradient(ellipse at 85% 82%, rgba(220, 128, 190, 0.16), transparent 58%),
+        #10101B;
+    }
+    .work-filter, .work-nav {
+      background: rgba(17, 17, 29, 0.78);
+      color: var(--text-secondary);
+      border-color: rgba(190, 178, 224, 0.16);
+    }
+    .work-filter.active, .work-filter:hover, .work-nav:hover {
+      color: #F8F5FF;
+      border-color: rgba(138, 190, 255, 0.42);
+      background: rgba(80, 105, 165, 0.22);
+    }
+    .contact-section, .site-footer { background: transparent; }
+    .contact-card:hover {
+      background: rgba(27, 24, 43, 0.9);
+      border-color: rgba(231, 160, 206, 0.32);
+      box-shadow: 0 14px 36px rgba(121, 89, 166, 0.12);
+    }
+    .cert-btn { color: var(--text-primary); }
+    ::selection { background: rgba(138, 190, 255, 0.28); color: #fff; }
+
   </style>
 </head>
 <body class="intro-screen">
@@ -2195,153 +2277,7 @@
 </body>
 </html>
 <!-- 03: CURRENTLY EXPLORING SECTION -->
-<section id="exploring" class="exploring-section">
-  
-  <!-- Decorative Constellation -->
-  <svg class="constellation" viewBox="0 0 200 120" fill="none">
-    <circle cx="20" cy="60" r="2" fill="#3979B8"/>
-    <circle cx="80" cy="30" r="2" fill="#D96C9A"/>
-    <circle cx="140" cy="70" r="2" fill="#3979B8"/>
-    <circle cx="180" cy="20" r="2" fill="#D96C9A"/>
-    <circle cx="100" cy="100" r="2" fill="#3979B8"/>
-    <line x1="20" y1="60" x2="80" y2="30" stroke="#3979B8" stroke-width="0.5" opacity="0.6"/>
-    <line x1="80" y1="30" x2="140" y2="70" stroke="#D96C9A" stroke-width="0.5" opacity="0.6"/>
-    <line x1="140" y1="70" x2="180" y2="20" stroke="#3979B8" stroke-width="0.5" opacity="0.6"/>
-    <line x1="80" y1="30" x2="100" y2="100" stroke="#D96C9A" stroke-width="0.5" opacity="0.6"/>
-  </svg>
 
-  <!-- Top Row: Label + Year -->
-  <div class="exploring-top-row reveal-up">
-    <div class="exploring-label">
-      <span class="label-num">03 /</span> <span class="label-text">CURRENTLY EXPLORING</span>
-    </div>
-  </div>
-
-  <!-- Main Heading -->
-  <h2 class="exploring-heading reveal-up">
-    Curious about<br/>
-    <span class="whats-next">what's next.</span>
-  </h2>
-
-  <!-- Supporting Text -->
-  <p class="exploring-description reveal-up">
-    Exploring ideas across technology, analytics, research, and the world beyond data.
-  </p>
-
-  <!-- Cards Grid -->
-  <div class="exploring-grid">
-    
-    <!-- 01: Featured — AI/ML × Analytics -->
-    <div class="explore-card explore-card-featured reveal-up" style="transition-delay: 0.1s">
-      <div class="card-top">
-        <span class="card-number">01</span>
-        <span class="card-arrow">↗</span>
-      </div>
-      <h3 class="card-title">AI / ML × Analytics</h3>
-      <p class="card-desc">
-        Exploring how AI and machine learning can enhance data analysis, insights, and decision-making.
-      </p>
-      <!-- Network pattern -->
-      <svg class="card-pattern" viewBox="0 0 100 60" fill="none">
-        <circle cx="10" cy="30" r="2.5" fill="#3979B8"/>
-        <circle cx="45" cy="15" r="2.5" fill="#D96C9A"/>
-        <circle cx="45" cy="45" r="2.5" fill="#3979B8"/>
-        <circle cx="80" cy="30" r="2.5" fill="#D96C9A"/>
-        <line x1="10" y1="30" x2="45" y2="15" stroke="#3979B8" stroke-width="0.8"/>
-        <line x1="10" y1="30" x2="45" y2="45" stroke="#3979B8" stroke-width="0.8"/>
-        <line x1="45" y1="15" x2="80" y2="30" stroke="#D96C9A" stroke-width="0.8"/>
-        <line x1="45" y1="45" x2="80" y2="30" stroke="#D96C9A" stroke-width="0.8"/>
-      </svg>
-    </div>
-
-    <!-- 02: LLMs -->
-    <div class="explore-card reveal-up" style="transition-delay: 0.2s">
-      <div class="card-top">
-        <span class="card-number">02</span>
-        <span class="card-arrow">↗</span>
-      </div>
-      <h3 class="card-title">LLMs</h3>
-      <p class="card-desc">
-        Learning more about large language models and their applications in real-world analytical work.
-      </p>
-      <svg class="card-pattern" viewBox="0 0 100 60" fill="none">
-        <circle cx="20" cy="20" r="2" fill="#3979B8"/>
-        <circle cx="50" cy="30" r="2" fill="#D96C9A"/>
-        <circle cx="80" cy="20" r="2" fill="#3979B8"/>
-        <circle cx="35" cy="50" r="2" fill="#3979B8"/>
-        <circle cx="65" cy="50" r="2" fill="#D96C9A"/>
-        <line x1="20" y1="20" x2="50" y2="30" stroke="#3979B8" stroke-width="0.6"/>
-        <line x1="50" y1="30" x2="80" y2="20" stroke="#D96C9A" stroke-width="0.6"/>
-        <line x1="35" y1="50" x2="50" y2="30" stroke="#3979B8" stroke-width="0.6"/>
-        <line x1="65" y1="50" x2="50" y2="30" stroke="#D96C9A" stroke-width="0.6"/>
-      </svg>
-    </div>
-
-    <!-- 03: RAG -->
-    <div class="explore-card reveal-up" style="transition-delay: 0.3s">
-      <div class="card-top">
-        <span class="card-number">03</span>
-        <span class="card-arrow">↗</span>
-      </div>
-      <h3 class="card-title">RAG</h3>
-      <p class="card-desc">
-        Exploring retrieval-augmented generation and how external knowledge can make AI systems more useful and grounded.
-      </p>
-      <svg class="card-pattern" viewBox="0 0 100 60" fill="none">
-        <circle cx="15" cy="30" r="2" fill="#D96C9A"/>
-        <circle cx="45" cy="30" r="2.5" fill="#3979B8"/>
-        <circle cx="75" cy="15" r="2" fill="#D96C9A"/>
-        <circle cx="75" cy="45" r="2" fill="#3979B8"/>
-        <line x1="15" y1="30" x2="45" y2="30" stroke="#D96C9A" stroke-width="0.7"/>
-        <line x1="45" y1="30" x2="75" y2="15" stroke="#3979B8" stroke-width="0.7"/>
-        <line x1="45" y1="30" x2="75" y2="45" stroke="#3979B8" stroke-width="0.7"/>
-      </svg>
-    </div>
-
-    <!-- 04: Research -->
-    <div class="explore-card reveal-up" style="transition-delay: 0.4s">
-      <div class="card-top">
-        <span class="card-number">04</span>
-        <span class="card-arrow">↗</span>
-      </div>
-      <h3 class="card-title">Research</h3>
-      <p class="card-desc">
-        Developing an interest in asking better questions, exploring ideas, and understanding problems beyond surface-level answers.
-      </p>
-      <svg class="card-pattern" viewBox="0 0 100 60" fill="none">
-        <path d="M10 40 Q 30 10, 50 30 T 90 20" stroke="#3979B8" stroke-width="0.8" fill="none"/>
-        <path d="M10 50 Q 40 30, 70 45 T 90 50" stroke="#D96C9A" stroke-width="0.8" fill="none"/>
-      </svg>
-    </div>
-
-    <!-- 05: International Affairs -->
-    <div class="explore-card reveal-up" style="transition-delay: 0.5s">
-      <div class="card-top">
-        <span class="card-number">05</span>
-        <span class="card-arrow">↗</span>
-      </div>
-      <h3 class="card-title">International Affairs</h3>
-      <p class="card-desc">
-        Following global developments, perspectives, and the connections between technology, business, and the world.
-      </p>
-      <svg class="card-pattern" viewBox="0 0 100 60" fill="none">
-        <circle cx="50" cy="30" r="20" stroke="#3979B8" stroke-width="0.6" fill="none"/>
-        <ellipse cx="50" cy="30" rx="20" ry="8" stroke="#D96C9A" stroke-width="0.6" fill="none"/>
-        <line x1="30" y1="30" x2="70" y2="30" stroke="#3979B8" stroke-width="0.6"/>
-      </svg>
-    </div>
-
-  </div>
-
-  <!-- Bottom Statement -->
-  <div class="exploring-statement">
-    <h3 class="statement-primary reveal-up">Learning isn't linear.</h3>
-    <p class="statement-secondary reveal-up" style="transition-delay: 0.2s">
-      Sometimes it's data. Sometimes it's AI. Sometimes it's understanding the world around it.
-    </p>
-  </div>
-
-</section>
   <!-- 04: SKILLS SECTION -->
   <section id="skills" class="skills-section">
     
@@ -2351,7 +2287,7 @@
     <!-- Header -->
     <div class="skills-header reveal-up">
       <div class="exploring-label">
-        <span class="label-num">04 /</span> <span class="label-text">SKILLS & TECH STACK</span>
+        <span class="label-num">03 /</span> <span class="label-text">SKILLS & TECH STACK</span>
       </div>
       <h2 class="skills-heading">Tools I work with.</h2>
       <p class="skills-desc">
@@ -2440,7 +2376,7 @@
   <!-- 05: PROJECTS SECTION -->
   
   <section id="projects" class="work-section">
-    <div class="work-kicker reveal-up">Selected work / 05</div>
+    <div class="work-kicker reveal-up">Selected work / 04</div>
     <h2 class="work-heading reveal-up">A closer look at <span>what I build.</span></h2>
     <p class="work-intro reveal-up">A selection of data analytics and applied AI projects — each built to explore a real problem, work with information, and turn it into something useful.</p>
 
@@ -2520,7 +2456,7 @@
   <section id="certifications" class="certifications-section">
     <div class="cert-cta-block reveal-up">
       <div class="cert-left">
-        <div class="cert-label">06 / Certifications</div>
+        <div class="cert-label">05 / Certifications</div>
         <h2 class="cert-heading">Certifications</h2>
         <p class="cert-subtext">
           Learning, building, and continuously expanding my toolkit.
@@ -2541,7 +2477,7 @@
     <div class="contact-glow"></div>
 
     <div class="contact-header reveal-up">
-      <div class="contact-label">07 / Contact</div>
+      <div class="contact-label">06 / Contact</div>
       <h2 class="contact-heading">Let's Connect</h2>
       <p class="contact-subheading">
         Have a project, opportunity, or idea worth discussing?<br />
