@@ -1552,6 +1552,21 @@
     }
 
 
+    /* Keep the portfolio navigation completely off the welcome screen. */
+    body.intro-screen .navbar {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .navbar {
+      transition: opacity .45s ease, visibility .45s ease;
+    }
+    body:not(.intro-screen) .navbar {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
     /* Morpho optical entrance: luminous wings behind a central glass specimen card */
     .butterfly-intro {
       position: relative;
@@ -1705,7 +1720,7 @@
 
   </style>
 </head>
-<body>
+<body class="intro-screen">
 
   <!-- 00: INTERACTIVE BUTTERFLY ENTRANCE -->
   <section class="butterfly-intro" id="butterfly-intro" aria-label="Portfolio introduction">
@@ -1995,6 +2010,7 @@
         butterflyButton.addEventListener('click', () => {
           intro.classList.add('is-entering');
           window.setTimeout(() => {
+            document.body.classList.remove('intro-screen');
             const home = document.getElementById('home');
             if (home) home.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 420);
